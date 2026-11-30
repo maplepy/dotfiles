@@ -36,9 +36,7 @@ function rai
 end
 alias q='rai'
 alias opc='opencode'
-function op
-    opencode --mini -m opencode/mimo-v2.5-free
-end
+alias op='opencode mini'
 alias rf='rm -rf'
 alias ping='ping -4A'
 alias ka='killall'
