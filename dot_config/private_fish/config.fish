@@ -36,7 +36,7 @@ function rai
 end
 alias q='rai'
 alias opc='opencode'
-alias op='opencode mini'
+alias op='opc mini'
 alias rf='rm -rf'
 alias ping='ping -4A'
 alias ka='killall'
