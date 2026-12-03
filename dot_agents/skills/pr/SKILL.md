@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Merge request or PR title and body that reviewers can skim in under a minute, in English or French. Use when writing a PR, MR, or its description.
+description: Merge request or PR title and body that reviewers can skim in under a minute. Use when writing a PR, MR, or its description.
 metadata:
   credits:
     skill: show-me
@@ -14,7 +14,7 @@ Write a title and body that let a reviewer understand the change without reading
 ## Steps
 
 1. **Read the change.** Diff against the base (`git diff <base>...HEAD`) and `git log <base>..HEAD --oneline`. Collect issue references from commits and the branch name. Done when every changed file is placed in the Review guide or marked skippable.
-2. **Pick the language.** Write in the language the user writes in. French: read [`fr.md`](fr.md) before writing.
+2. **Pick the language.** Write in the language the user writes in.
 3. **Write the title, then the body.** Skip preambles, keep prose brief, use the domain language from `GLOSSARY.md`.
 4. **Skim test.** Reread as the reviewer: can the title and TL;DR alone say what changed and why? If not, rewrite them.
 
