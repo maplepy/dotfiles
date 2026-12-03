@@ -236,7 +236,7 @@ GitHub functions: `gitHubKeys`, `gitHubLatestRelease`, `gitHubLatestReleaseAsset
 | `.data.wm` | `none`, `hyprland` |
 | `.data.suite` | `none`, `standard`, `quickshell` |
 
-`zen_path` is emitted as empty strings. Values are fixed once `~/.config/chezmoi/chezmoi.toml` exists; change them with `chezmoi edit-config`, not by editing the template.
+Values are fixed once `~/.config/chezmoi/chezmoi.toml` exists; change them with `chezmoi edit-config`, not by editing the template.
 
 ## Scripts
 
