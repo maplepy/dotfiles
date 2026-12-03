@@ -235,10 +235,8 @@ GitHub functions: `gitHubKeys`, `gitHubLatestRelease`, `gitHubLatestReleaseAsset
 | `.data.gaming`, `.data.dark_mode` | bool |
 | `.data.wm` | `none`, `hyprland` |
 | `.data.suite` | `none`, `standard`, `quickshell` |
-| `.data.osid` | `linux-<os-release id>` |
-| `.data.laptop`, `.data.personal` | legacy booleans |
 
-`github_pat`, `zen_path`, `context7_api_key` are emitted as empty strings. Values are fixed once `~/.config/chezmoi/chezmoi.toml` exists; change them with `chezmoi edit-config`, not by editing the template.
+`zen_path` is emitted as empty strings. Values are fixed once `~/.config/chezmoi/chezmoi.toml` exists; change them with `chezmoi edit-config`, not by editing the template.
 
 ## Scripts
 
