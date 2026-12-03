@@ -159,6 +159,8 @@ for _, class in ipairs({ "SpotiFLAC", "feishin" }) do
 	hl.window_rule({ match = { class = class }, workspace = "10 silent" })
 end
 
--- WowUp and Battle.net on 9
+-- WowUp and Battle.net on 9, WoW (retail/classic) on 8
 hl.window_rule({ match = { class = "^wowupcf$" }, workspace = "9 silent" })
 hl.window_rule({ match = { class = "^battle\\.net\\.exe$" }, workspace = "9 silent" })
+hl.window_rule({ match = { class = "^steam_app_default$", title = "^World of Warcraft$" }, workspace = "8 silent", fullscreen = true })
+hl.window_rule({ match = { class = "^wow(-64)?\\.exe$" }, workspace = "8 silent", fullscreen = true })
