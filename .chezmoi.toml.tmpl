@@ -49,21 +49,15 @@
     gaming = {{ $gaming }}
     dark_mode = {{ $dark_mode }}
 
-    # Legacy compatibility
-    laptop = {{ eq $machine_type "laptop" }}
-    personal = {{ eq $environment "personal" }}
 
     # System information
-    osid = {{ $osID | quote }}
     wm = {{ $wm | quote }}
     suite = {{ $suite | quote }}
 
     git_name = {{ $git_name | quote }}
     git_email = {{ $git_email | quote }}
 
-    github_pat = ""
     zen_path = ""
-    context7_api_key = ""
 
 
 [git]
