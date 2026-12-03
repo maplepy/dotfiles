@@ -158,3 +158,7 @@ end
 for _, class in ipairs({ "SpotiFLAC", "feishin" }) do
 	hl.window_rule({ match = { class = class }, workspace = "10 silent" })
 end
+
+-- WowUp and Battle.net on 9
+hl.window_rule({ match = { class = "^wowupcf$" }, workspace = "9 silent" })
+hl.window_rule({ match = { class = "^battle\\.net\\.exe$" }, workspace = "9 silent" })
