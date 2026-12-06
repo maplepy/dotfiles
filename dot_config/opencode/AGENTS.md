@@ -8,4 +8,4 @@ Send builds and test suites to a log file in /tmp/opencode, then grep the log; o
 
 # Cargo
 
-Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the machine stays usable. Applies to `.githooks/pre-push` too: `nice -n 19 ionice -c3 .githooks/pre-push`.
+Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the machine stays usable.
