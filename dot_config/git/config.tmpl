@@ -48,8 +48,9 @@ showUntrackedFiles = all # show individual untracked files
 
 [pager]
 branch = false # no need to use pager for git branch
-# diff = diff-so-fancy | $PAGER  # diff-so-fancy as diff pager
-diff = diff-so-fancy | less # diff-so-fancy as diff pager
+diff = delta
+show = delta
+log = delta
 
 [push]
 autoSetupRemote = true # easier to push new branches
@@ -84,12 +85,19 @@ context = white
 whitespace = yellow reverse
 
 [interactive]
-diffFilter = diff-so-fancy --patch
+diffFilter = delta --color-only
 singlekey = true
 
-# Third-party: diff-so-fancy
-[diff-so-fancy]
-markEmptyLines = false
+# Third-party: delta
+[core]
+pager = delta
+
+[delta]
+navigate = true
+line-numbers = true
+
+[merge]
+conflictStyle = zdiff3
 
 # URL shortcuts
 [url "git@github.com:"]
