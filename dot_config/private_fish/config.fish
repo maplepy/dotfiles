@@ -41,6 +41,7 @@ alias rf='rm -rf'
 alias ping='ping -4A'
 alias ka='killall'
 alias cleanemptydir='find . -type d -empty -delete'
+alias cb='nice -n 19 ionice -c3 cargo'
 alias fontlist='fc-list : family | sort -u'
 
 
