@@ -5,3 +5,7 @@ Shortest complete answer. Simple: 1-3 lines. Complex or unfamiliar: brief explan
 # Long commands
 
 Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies.
+
+# Cargo
+
+Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the machine stays usable. Applies to `.githooks/pre-push` too: `nice -n 19 ionice -c3 .githooks/pre-push`.
