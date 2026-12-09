@@ -27,7 +27,8 @@
   },
   "animations": true,
   "plugins": [
-    "./herdr-opencode"
+    "./herdr-opencode",
+    "./vibecheck-tui"
   ],
   "tabs": {
     "mode": "auto",
