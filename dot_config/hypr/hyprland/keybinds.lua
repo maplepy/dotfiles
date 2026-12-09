@@ -36,7 +36,7 @@ hl.bind(
 hl.bind(mainMod .. " + CTRL + Y", hl.dsp.workspace.toggle_special("ytdl"))
 
 -- Quick Shell
-hl.bind("Super_L", hl.dsp.global("quickshell:workspaceNumber"), { non_consuming = true })
+hl.bind("Super_L", hl.dsp.exec_cmd("qs -c ember ipc call ember toggleBar"), { release = true, description = "Toggle bar" })
 hl.bind("Super_R", hl.dsp.global("quickshell:searchToggleRelease"), { description = "Toggle search" })
 hl.bind(mainMod .. " + G", hl.dsp.global("quickshell:overlayToggle"))
 
@@ -44,7 +44,7 @@ hl.bind(mainMod .. " + G", hl.dsp.global("quickshell:overlayToggle"))
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-gpu-perf.sh"))
 hl.bind(mainMod .. " + Slash", hl.dsp.global("quickshell:cheatsheetToggle"), { description = "Toggle cheatsheet" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.global("quickshell:sessionToggle"), { description = "Toggle session menu" })
-hl.bind(mainMod .. " + J", hl.dsp.global("quickshell:barToggle"), { description = "Toggle bar" })
+hl.bind(mainMod .. " + J", hl.dsp.global("ember:barToggle"), { description = "Toggle bar" })
 
 -- Window management
 -- verify: force-close mapping (kill vs destroy) and fullscreen_state/workspace.move

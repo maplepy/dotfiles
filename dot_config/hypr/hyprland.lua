@@ -13,7 +13,7 @@ Programs = {
 	colorPicker = "hyprpicker -a",
 	editor = "nvim",
 	screenshot = "grim",
-	qsConfig = "ii",
+	qsConfig = "ember",
 }
 
 Colors = require("hyprland/colors")
