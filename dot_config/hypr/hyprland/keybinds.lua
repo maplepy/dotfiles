@@ -85,11 +85,11 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, subma
 -- Screenshots & recording
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('qs -c ii ipc call TEST_ALIVE || grim -g "$(slurp)" - | wl-copy'))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
-hl.bind(mainMod .. " + Print", hl.dsp.global("quickshell:regionOcr"))
-hl.bind("Print", hl.dsp.exec_cmd("qs -c ii ipc call region screenshot"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs -c " .. Programs.qsConfig .. " ipc call region ocr"))
+hl.bind("Print", hl.dsp.exec_cmd("qs -c " .. Programs.qsConfig .. " ipc call region screenshot"))
 hl.bind("CTRL + ALT + Print", hl.dsp.exec_cmd("~/.config/scripts/utils/screenshot.sh"))
 hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("~/.config/scripts/utils/screenshot.sh window"))
-hl.bind("CTRL + Print", hl.dsp.global("quickshell:regionSearch"))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("qs -c " .. Programs.qsConfig .. " ipc call region search"))
 
 -- Media
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
