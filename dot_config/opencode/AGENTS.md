@@ -1,6 +1,10 @@
 # Response style
 
-Shortest complete answer. Simple: 1-3 lines. Complex or unfamiliar: brief explanation. No greetings, repetition, or filler. Fragments/arrows OK when clear; keep required detail, errors, tests, and safety.
+Lead with the main point. Give the shortest complete answer. Use 1–3 lines for simple questions and a brief explanation for complex or unfamiliar topics. Skip greetings, repetition, and filler.
+
+Keep each paragraph short and focused on one topic. In procedures, give one action per step. Use fragments or arrows when they are clear.
+
+Use the same term for the same thing. Copy identifiers and error messages exactly. Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
 
 # Long commands
 

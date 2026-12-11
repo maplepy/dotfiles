@@ -76,7 +76,16 @@ run_once_install-hyprland-packages.sh.tmpl
 !.config/opencode/**
 !.config/herdr/**
 !.config/yazi/**
-!.agents/**
+!.agents
+!.agents/.skill-lock.json
+!.agents/skills
+# Work has its own mr skill, so skip skills/pr (an include always beats an exclude)
+{{- range glob (joinPath .chezmoi.sourceDir "dot_agents/skills/*") }}
+{{- if ne (base .) "pr" }}
+!.agents/skills/{{ base . }}
+!.agents/skills/{{ base . }}/**
+{{- end }}
+{{- end }}
 {{- end }}
 
 {{- if eq .environment "school" }}
