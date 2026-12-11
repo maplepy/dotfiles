@@ -43,7 +43,7 @@ hl.bind(mainMod .. " + G", hl.dsp.global("quickshell:overlayToggle"))
 -- Toggle NVIDIA GPU perf mode (adaptive <-> max performance)
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-gpu-perf.sh"))
 hl.bind(mainMod .. " + Slash", hl.dsp.global("quickshell:cheatsheetToggle"), { description = "Toggle cheatsheet" })
-hl.bind("CTRL + ALT + Delete", hl.dsp.global("ember:sessionToggle"), { description = "Toggle Ember power menu" })
+hl.bind("CTRL + ALT + Delete", hl.dsp.global("ember:powerMenu"), { description = "Toggle Ember power menu" })
 hl.bind(mainMod .. " + J", hl.dsp.global("ember:barToggle"), { description = "Toggle bar" })
 
 -- Window management
