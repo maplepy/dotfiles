@@ -83,7 +83,6 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true, submap_
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, submap_universal = true })
 
 -- Screenshots & recording
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('qs -c ii ipc call TEST_ALIVE || grim -g "$(slurp)" - | wl-copy'))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs -c " .. Programs.qsConfig .. " ipc call region ocr"))
 hl.bind("Print", hl.dsp.exec_cmd("qs -c " .. Programs.qsConfig .. " ipc call region screenshot"))
