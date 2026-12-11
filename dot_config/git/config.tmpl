@@ -99,6 +99,10 @@ conflictStyle = zdiff3
 # URL shortcuts
 [url "git@github.com:"]
 insteadOf = "gh:"
+{{ if eq .chezmoi.hostname "PW0MYZKX" -}}
+[credential]
+	helper = store
+{{ end -}}
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
