@@ -64,6 +64,12 @@
       "settings": {
         "default_minimum_tokens": "10000"
       }
+    },
+    "solidcraft": {
+      "args": [
+        "mcp"
+      ],
+      "command": "/home/maplepy/.local/bin/solidcraft-cli"
     }
   },
   "buffer_font_family": "JetBrainsMonoNL Nerd Font Propo",

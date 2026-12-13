@@ -63,3 +63,15 @@ output_path = '~/.local/state/quickshell/user/generated/material_colors.scss'
 [templates.yazi]
 input_path = '~/.config/matugen/templates/yazi-theme.toml'
 output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
+
+[templates.qt6ct]
+input_path = '~/.config/matugen/templates/qt/colors.conf'
+output_path = '~/.config/qt6ct/colors/matugen.conf'
+
+[templates.qt5ct]
+input_path = '~/.config/matugen/templates/qt/colors.conf'
+output_path = '~/.config/qt5ct/style-colors.conf'
+
+[templates.luciole]
+input_path = '~/.config/matugen/templates/luciole-colors.toml'
+output_path = '~/.config/luciole/colors.toml'
