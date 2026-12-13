@@ -195,6 +195,7 @@ Item { // Notification item area
                     color: Appearance.colors.colSubtext
                     wrapMode: Text.Wrap
                     elide: Text.ElideRight
+                    maximumLineCount: 20 // huge bodies made >32768px textures and froze the shell
                     textFormat: Text.RichText
                     text: {
                         return `<style>img{max-width:${expandedContentColumn.width}px;}</style>` + 
