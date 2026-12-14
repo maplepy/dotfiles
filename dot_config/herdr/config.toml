@@ -28,12 +28,17 @@ rows = [
 ]
 
 [keys]
+prefix = "ctrl+b"
 open_notification_target = "prefix+shift+o"
 focus_agent = "alt+1..9"
 focus_pane_left = "alt+left"
 focus_pane_down = "alt+down"
 focus_pane_up = "alt+up"
 focus_pane_right = "alt+right"
+swap_pane_left = "alt+shift+left"
+swap_pane_down = "alt+shift+down"
+swap_pane_up = "alt+shift+up"
+swap_pane_right = "alt+shift+right"
 
 [keys.indexed]
 workspaces = "ctrl"
@@ -52,3 +57,9 @@ command = "lazygit"
 description = "lazygit"
 width = "90%"
 height = "90%"
+
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "~/.config/herdr/scripts/flip-pane.sh"
+description = "flip split"
