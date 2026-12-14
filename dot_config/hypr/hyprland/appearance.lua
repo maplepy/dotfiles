@@ -42,6 +42,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		background_color = "rgba(1a110fff)",
+		focus_on_activate = true,
 	},
 })
 
