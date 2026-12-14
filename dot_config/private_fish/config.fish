@@ -211,11 +211,8 @@ end
 # Jump
 if command -q zoxide
   zoxide init fish --cmd j | source
-  # jj = plain zoxide (substring), j = fzf fuzzy (-1: auto-jump on single match), ji = zoxide interactive
-  function jj
-    __zoxide_z $argv
-  end
-  function j
+  # j = plain zoxide, jz = fzf fuzzy (-1: auto-jump on single match), ji = zoxide interactive
+  function jz
     set -l d (zoxide query -l | fzf -1 -0 -q "$argv")
     and cd $d
   end
