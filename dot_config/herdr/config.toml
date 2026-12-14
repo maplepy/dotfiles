@@ -8,8 +8,8 @@ auto_switch = false
 agent_panel_sort = "priority"
 status_indicators = "dots"
 tab_bar_right = [
+  { type = "command", command = "\"$HERDR_BIN_PATH\" workspace get \"$HERDR_ACTIVE_WORKSPACE_ID\" | jq -r .result.workspace.label", interval_seconds = 1, timeout_seconds = 2 },
   { type = "zoom" },
-  { type = "hostname" },
   { type = "datetime", format = "%H:%M" },
 ]
 tab_bar_right_separator = " · "
