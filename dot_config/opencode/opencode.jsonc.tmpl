@@ -31,15 +31,7 @@
     { "action": "shell", "resource": "su", "effect": "deny" }
   ],
   "agents": {
-    "plan": {
-      "color": "#fc9b6f",
-      "permissions": [
-        { "action": "edit", "resource": "CONTEXT.md", "effect": "allow" },
-        { "action": "edit", "resource": "CONTEXT-MAP.md", "effect": "allow" },
-        { "action": "edit", "resource": "docs/adr/**", "effect": "allow" },
-        { "action": "edit", "resource": "*", "effect": "deny" }
-      ]
-    },
+    "plan": { "disabled": true },
     "build": {
       "color": "#8da4f5"
     }
