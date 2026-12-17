@@ -13,3 +13,7 @@ Send builds and test suites to a log file in /tmp/opencode, then grep the log; o
 # Cargo
 
 Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the machine stays usable.
+
+# Git
+
+Stage files by name, only the ones you changed this session. Never use `git add -A` or `git add .`. When "commit this" could cover more than this session's work, ask which files.
