@@ -216,6 +216,15 @@ if command -q zoxide
     set -l d (zoxide query -l | fzf -1 -0 -q "$argv")
     and cd $d
   end
+  # j: zoxide first; if no substring match, jump to best fuzzy match (no picker, /tmp ignored)
+  functions -c j __j_zoxide
+  function j
+    if test (count $argv) -eq 0; or test -d "$argv[1]"; or zoxide query -- $argv &>/dev/null
+      __j_zoxide $argv; return
+    end
+    set -l d (zoxide query -l | string match -rv '^/tmp/' | fzf -f "$argv" --delimiter=/ --nth=-1 --tiebreak=index | head -1)
+    test -n "$d"; and cd $d
+  end
 else if command -q jump
   function __jump_add --on-variable PWD
     status --is-command-substitution; and return
