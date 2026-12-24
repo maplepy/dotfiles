@@ -8,6 +8,7 @@ Programs = {
 	terminal = "kitty",
 	terminalCmd = "kitty -e",
 	fileManager = "yazi",
+	guiFileManager = "luciole",
 	menu = "vicinae toggle",
 	webBrowser = "zen-browser",
 	colorPicker = "hyprpicker -a",

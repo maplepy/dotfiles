@@ -13,6 +13,7 @@ local mainMod = Programs.mainMod
 -- Apps
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(Programs.webBrowser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(Programs.terminalCmd .. " " .. Programs.fileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(Programs.guiFileManager))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(Programs.terminal))
 -- hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(Programs.menu))
 
