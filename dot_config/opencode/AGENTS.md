@@ -17,3 +17,9 @@ Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the
 # Git
 
 Stage files by name, only the ones you changed this session. Never use `git add -A` or `git add .`. When "commit this" could cover more than this session's work, ask which files.
+
+# Dotfiles
+
+Before editing a file under `~/.config`, run `chezmoi source-path <file>`. If it is managed, edit and test the live file, then ask whether to `chezmoi add` it (the add pushes).
+
+Hyprland: after editing `~/.config/hypr`, run `hyprctl reload && hyprctl configerrors`. For warnings, read them there first.
