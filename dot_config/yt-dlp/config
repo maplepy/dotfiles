@@ -25,3 +25,6 @@
 --merge-output-format mp4
 
 --cookies-from-browser firefox:"~/.zen/"
+
+# IPv6 to YouTube times out on this network
+--force-ipv4
