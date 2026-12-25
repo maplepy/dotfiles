@@ -1,5 +1,5 @@
-# Best video quality up to 1080p
--f "bestvideo[height<=?1080][fps<=?60]+bestaudio/best"
+# Best video quality up to 2160p
+-f "bestvideo[height<=?2160][fps<=?60]+bestaudio/best"
 
 # Extract subtitles (English and French)
 # --write-auto-sub
