@@ -1,5 +1,5 @@
-# Best video quality up to 2160p
--f "bestvideo[height<=?2160][fps<=?60]+bestaudio/best"
+# Best video quality: up to 2160p on ceos (3200x2000 screen), 1080p elsewhere
+-f "bestvideo[height<=?{{ if eq .chezmoi.hostname "ceos" }}2160{{ else }}1080{{ end }}][fps<=?60]+bestaudio/best"
 
 # Extract subtitles (English and French)
 # --write-auto-sub
