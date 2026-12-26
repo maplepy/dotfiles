@@ -321,7 +321,7 @@ Trade-off: chezmoi manages the directory as one symlink; files inside are plain 
 - `chezmoi add` copies the destination over the source; run `chezmoi diff` first or you lose newer template content.
 - `apply` on a file changed since the last write prompts for a reason; prefer `chezmoi merge <target>` to reconcile instead of overwriting.
 - `exact_`, `destroy`, `purge`, `.chezmoiremove` are destructive: list targets and dry-run first. `re-add` on an `exact_` directory mirrors the destination, so it can delete source entries.
-- This machine sets `git.autoCommit` and `git.autoPush`; `add`, `edit`, `chattr`, `re-add`, `forget`, and `destroy` commit and push immediately. Confirm before changing source; there is no per-command opt-out. `autoAdd` means `git add .`, not destination capture.
+- This machine sets `git.autoCommit` and `git.autoPush`; `add`, `edit`, `chattr`, `re-add`, `forget`, and `destroy` commit and push immediately. Confirm before changing source; there is no per-command opt-out. Edit and test the live file first, run `chezmoi status` and flag source changes you did not make, then `add` only after the user agrees: `add` is the push. `autoAdd` means `git add .`, not destination capture.
 - `chezmoi cat` prints decrypted content; avoid it on secrets in shared logs.
 - Never edit source or destination while `apply` is running; never call a source-modifying chezmoi command from a `run_` script or hook.
 
