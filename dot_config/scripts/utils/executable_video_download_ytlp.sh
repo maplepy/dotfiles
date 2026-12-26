@@ -249,13 +249,6 @@ main_download_loop() {
 # Function to finalize and exit
 finalize() {
     echo "Done. Exiting script."
-    if [[ "$AUDIO_MODE" == true ]]; then
-        URL="Audio download completed successfully!"
-    else
-        URL="Video download completed successfully!"
-    fi
-
-    send_notification "success" "$AUDIO_MODE" "$URL"
 }
 
 # Main execution
