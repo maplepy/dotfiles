@@ -4,6 +4,10 @@
 AUDIO_MODE=false
 HEADLESS_MODE=false
 URL=""
+PLAYLIST_FLAG=""
+# The window title carries the progress; the ember bar reads it.
+PROGRESS=(--console-title --progress-template
+    'download-title:ytdl|%(progress._percent_str)s|%(info.playlist_index|)s|%(info.n_entries|)s|%(info.title)s')
 MAX_RETRIES=1
 
 # Parse command line arguments
@@ -14,6 +18,12 @@ for arg in "$@"; do
             ;;
         --headless)
             HEADLESS_MODE=true
+            ;;
+        --no-playlist|--yes-playlist)
+            PLAYLIST_FLAG="$arg"
+            ;;
+        https://*)
+            URL="$arg"
             ;;
     esac
 done
@@ -74,9 +84,9 @@ perform_download() {
     local is_audio="$2"
 
     if [[ "$is_audio" == true ]]; then
-        yt-dlp --config-location ~/.config/yt-dlp/audio-config "$url"
+        yt-dlp --config-location ~/.config/yt-dlp/audio-config "${PROGRESS[@]}" $PLAYLIST_FLAG "$url"
     else
-        yt-dlp "$url"
+        yt-dlp "${PROGRESS[@]}" $PLAYLIST_FLAG "$url"
     fi
 }
 
@@ -140,6 +150,7 @@ get_user_url() {
 
 # Function to initialize URL (from clipboard or user input)
 initialize_url() {
+    [[ -n "$URL" ]] && return
     URL=$(wl-paste | grep -Eo 'https?://[^ ]+')
 
     if [[ -z "$URL" ]]; then
