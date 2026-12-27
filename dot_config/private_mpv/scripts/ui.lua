@@ -116,6 +116,11 @@ local function parse(filename)
     return ((title or name):gsub("_", " ")), channel and (channel:gsub("_", " "))
 end
 
+local function published(filename)
+    local y, m, d = filename:match(" (%d%d)(%d%d)(%d%d) %- ")
+    return y and string.format("%s/%s/20%s", d, m, y)
+end
+
 local function title()
     local stored = mp.get_property("media-title", "")
     if stored ~= mp.get_property("filename") then return stored end
@@ -531,8 +536,7 @@ local function draw_info()
     local rows = {}
     local function row(label, value) if value and value ~= "" then rows[#rows + 1] = { label, value } end end
     local filename = mp.get_property("filename", "")
-    local y, m, d = filename:match(" (%d%d)(%d%d)(%d%d) %- ")
-    row("Published", y and string.format("%s/%s/20%s", d, m, y))
+    row("Published", published(filename))
     local vw, vh = mp.get_property_number("width"), mp.get_property_number("height")
     local fps = mp.get_property_number("container-fps")
     row("Video", vw and string.format("%d × %d%s, %s", vw, vh,
@@ -600,6 +604,8 @@ local function draw_playlist()
         end
         local left = px + pw + 12 * s
         local room = W - left - 16 * s
+        local date = published(item.filename:match("[^/]*$"))
+        if date then channel = channel and (channel .. "  •  " .. date) or date end
         text(left, y + (channel and row * 0.36 or row / 2), 4, fit(item.title or name, 16, room), 16, item.current)
         if channel then text(left, y + row * 0.68, 4, fit(channel, 14, room), 14, false, GREY) end
         zone(x0, y, W, y + row, function() play(i) end)
