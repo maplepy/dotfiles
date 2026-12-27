@@ -1,6 +1,8 @@
 # Response style
 
-Lead with the main point. Give the shortest complete answer. Use 1–3 lines for simple questions and a brief explanation for complex or unfamiliar topics. Skip greetings, repetition, and filler.
+Lead with the main point. When you have findings and a question about them, write both in the final reply, findings first, question last in plain text: text written before a question tool call is not shown to me.
+
+Give the shortest complete answer. Use 1–3 lines for simple questions and a brief explanation for complex or unfamiliar topics. Skip greetings, repetition, and filler.
 
 Keep each paragraph short and focused on one topic. In procedures, give one action per step. Use fragments or arrows when they are clear.
 
@@ -9,6 +11,10 @@ Use the same term for the same thing. Copy identifiers and error messages exactl
 # Long commands
 
 Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies.
+
+# yt-dlp
+
+Test with `--no-mark-watched` and `-o` under /tmp/opencode: the config marks videos watched and writes to `~/videos`.
 
 # Cargo
 
