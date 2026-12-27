@@ -18,6 +18,10 @@ Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the
 
 Stage files by name, only the ones you changed this session. Never use `git add -A` or `git add .`. When "commit this" could cover more than this session's work, ask which files.
 
+# Shell
+
+I use the fish shell.
+
 # Dotfiles
 
 Before editing a file under `~/.config`, run `chezmoi source-path <file>`. If it is managed, edit and test the live file, then ask whether to `chezmoi add` it (the add pushes).
