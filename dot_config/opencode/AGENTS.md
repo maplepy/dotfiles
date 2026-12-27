@@ -12,10 +12,6 @@ Use the same term for the same thing. Copy identifiers and error messages exactl
 
 Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies.
 
-# yt-dlp
-
-Test with `--no-mark-watched` and `-o` under /tmp/opencode: the config marks videos watched and writes to `~/videos`.
-
 # Cargo
 
 Run cargo (build, run, test, clippy) as `nice -n 19 ionice -c3 cargo ...` so the machine stays usable.
