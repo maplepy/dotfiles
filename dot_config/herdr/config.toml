@@ -63,3 +63,11 @@ key = "prefix+f"
 type = "shell"
 command = "~/.config/herdr/scripts/flip-pane.sh"
 description = "flip split"
+
+[[keys.command]]
+key = "prefix+m"
+type = "popup"
+command = "~/.config/herdr/scripts/machines.sh"
+description = "machines on/off"
+width = "50%"
+height = "40%"
