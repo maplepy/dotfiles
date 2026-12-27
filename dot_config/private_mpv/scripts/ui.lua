@@ -5,7 +5,7 @@ local utils = require("mp.utils")
 local o = {
     skip_small = 5, skip_jl = 10, skip_medium = 30, skip_large = 60, skip_total_seconds = 5,
     volume_step = 5, speed_step = 0.25, speeds = "0.5,0.75,1,1.25,1.5,1.75,2",
-    ui_seconds = 2.5, pause_icon_seconds = 1.5, accent_color = "FFFFFF",
+    ui_seconds = 2.5, slide_seconds = 0.25, pause_icon_seconds = 1.5, accent_color = "FFFFFF",
     thumbnail_width = 240, thumbnails_on_battery = false,
     boost_from_color = "FFC400", boost_to_color = "FF3B30", playlist_width = 500, playlist_row = 72, playlist_scroll = 1,
 }
@@ -48,9 +48,12 @@ local function after(name, seconds, fn)
     timers[name] = mp.add_timeout(seconds, function() fn() render() end)
 end
 
+local offset = 0 -- vertical shift while the controls slide away
+local slide_timer, slid = nil, 0
+
 local function event(x, y, anchor, tags)
     a:new_event()
-    a:pos(x, y)
+    a:pos(x, y + offset)
     a:append(string.format("{\\an%d\\bord0\\shad0%s}", anchor, tags))
 end
 
@@ -648,6 +651,8 @@ function render()
 
     if full then thumbnail_set() end
     if full or peek or skip_label or menu or dragging then
+        -- the bar stays put if something else still needs it
+        if not (peek or skip_label or menu or dragging) then offset = slid * slid * 120 * s end
         shade(H - 120 * s, H)
         bar(x0, x1, bar_y)
         local buttons = full or menu or dragging
@@ -694,12 +699,14 @@ function render()
     else
         hide_thumbnail()
     end
+    offset = -slid * slid * 90 * s
     if full then
         shade(0, 90 * s, true)
         text(20 * s, 28 * s, 4, fit(title(), 22, W - 40 * s), 22, true)
         local by = author()
         if by then text(20 * s, 48 * s, 4, by, 17, false, GREY) end
     end
+    offset = 0
     if volume_open then volume_meter() end
     if toast then text(W / 2, H - 90 * s, 2, toast, 20, true) end
     if flash then
@@ -718,11 +725,31 @@ function render()
     update_grab()
 end
 
+local function stop_slide()
+    if slide_timer then slide_timer:kill() slide_timer = nil end
+    slid = 0
+end
+
+-- Bottom controls slide down and the title slides up, then they are gone
+local function hide()
+    if not full or slide_timer then return end
+    local start = mp.get_time()
+    slide_timer = mp.add_periodic_timer(1 / 60, function()
+        slid = math.min((mp.get_time() - start) / math.max(o.slide_seconds, 0.001), 1)
+        if slid >= 1 then
+            stop_slide()
+            full = false
+        end
+        render()
+    end)
+end
+
 local function show()
+    stop_slide()
     full = true
     after("full", o.ui_seconds, function()
         -- stay while the pointer rests on a control
-        if not (dragging or grabbed) then full = false end
+        if not (dragging or grabbed) then hide() end
     end)
     render()
 end
@@ -849,7 +876,7 @@ mp.observe_property("mouse-pos", "native", function(_, value)
     mouse = value
     if dragging and drag_to then drag_to(mouse.x) end
     if not mouse.hover and not dragging then
-        full = false
+        hide()
         render()
     elseif moved then
         show()
