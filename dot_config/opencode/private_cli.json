@@ -28,7 +28,8 @@
   "animations": true,
   "plugins": [
     "./herdr-opencode",
-    "./vibecheck-tui"
+    "./vibecheck-tui",
+    "./strip-title"
   ],
   "tabs": {
     "mode": "auto",
