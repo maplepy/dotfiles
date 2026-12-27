@@ -738,11 +738,53 @@ local function wheel(direction)
     end
 end
 
+-- Brings a folder playlist up to date; playlists you made yourself are left alone
+local function refresh_folder()
+    local list = mp.get_property_native("playlist", {})
+    local exts = {}
+    for _, ext in ipairs(mp.get_property_native("video-exts", {})) do exts[ext] = true end
+    local function video(path) return exts[(path:match("%.([^./]+)$") or ""):lower()] end
+    local source
+    for _, item in ipairs(list) do source = source or item["playlist-path"] end
+    if not (source and video(source)) then return end -- an m3u sets its own path here
+    local dir = utils.split_path(source)
+    local files = utils.readdir(dir, "files")
+    if not files then return end
+
+    local present, listed = {}, {}
+    for _, name in ipairs(files) do
+        if video(name) and name:sub(1, 1) ~= "." then present[utils.join_path(dir, name)] = true end
+    end
+    for i = #list, 1, -1 do
+        local path = list[i].filename
+        listed[path] = true
+        if not present[path] and not list[i].current and utils.split_path(path) == dir then
+            mp.commandv("playlist-remove", i - 1)
+            table.remove(list, i)
+        end
+    end
+    -- numbers compare by value, as in mpv's own ordering
+    local function key(path)
+        return (path:lower():gsub("%d+", function(n) return string.format("%020d", tonumber(n)) end))
+    end
+    for path in pairs(present) do
+        if not listed[path] then
+            local index = #list + 1
+            for i, item in ipairs(list) do
+                if key(item.filename) > key(path) then index = i break end
+            end
+            mp.commandv("loadfile", path, "insert-at", index - 1)
+            table.insert(list, index, { filename = path })
+        end
+    end
+end
+
 -- Toggles the panel
 function open_playlist()
     playlist_open = not playlist_open
     if playlist_open and menu then close_menu() end
     if playlist_open then
+        refresh_folder()
         selected = mp.get_property_number("playlist-pos-1", 1)
         W, H = mp.get_osd_size()
         s = H / 720
