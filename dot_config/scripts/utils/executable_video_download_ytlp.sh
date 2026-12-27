@@ -30,9 +30,8 @@ done
 
 # Function to send notifications
 send_notification() {
-    local type="$1"      # "start", "success", "failure"
+    local type="$1"      # "failure"
     local mode="$2"      # "audio" or "video"
-    local url="$3"       # URL for start notifications
 
     local title=""
     local message=""
@@ -42,14 +41,6 @@ send_notification() {
     if [[ "$mode" == "audio" ]]; then
         title="Audio Download"
         case "$type" in
-            "start")
-                message="Starting audio download: $url"
-                icon="audio-x-generic"
-                ;;
-            "success")
-                message="Audio download completed successfully!"
-                icon="emblem-default"
-                ;;
             "failure")
                 message="Audio download failed after retry!"
                 icon="dialog-error"
@@ -59,14 +50,6 @@ send_notification() {
     else
         title="Video Download"
         case "$type" in
-            "start")
-                message="Starting video download: $url"
-                icon="video-x-generic"
-                ;;
-            "success")
-                message="Video download completed successfully!"
-                icon="emblem-default"
-                ;;
             "failure")
                 message="Video download failed after retry!"
                 icon="dialog-error"
@@ -83,11 +66,16 @@ perform_download() {
     local url="$1"
     local is_audio="$2"
 
-    if [[ "$is_audio" == true ]]; then
-        yt-dlp --config-location ~/.config/yt-dlp/audio-config "${PROGRESS[@]}" $PLAYLIST_FLAG "$url"
-    else
-        yt-dlp "${PROGRESS[@]}" $PLAYLIST_FLAG "$url"
-    fi
+    local config=() kind="video"
+    [[ "$is_audio" == true ]] && config=(--config-location ~/.config/yt-dlp/audio-config) kind="audio"
+
+    # Sent by yt-dlp once it has the metadata; %(..)q shell-quotes it.
+    local notify="notify-send --app-name='Downloading $kind' --icon=$kind-x-generic -- %(title)q %(uploader,channel|)q || true"
+
+    local done="notify-send --app-name='Downloaded $kind' --icon=$kind-x-generic -- %(title)q %(uploader,channel|)q || true"
+
+    # The bar reads the kind from the title prefix: ytdl:audio or ytdl:video.
+    yt-dlp "${config[@]}" "${PROGRESS[@]/ytdl|/ytdl:$kind|}" --exec "before_dl:$notify" --exec "after_move:$done" $PLAYLIST_FLAG "$url"
 }
 
 # Function to attempt download with logging
@@ -101,14 +89,12 @@ attempt_download() {
 
     if [[ "$attempt_num" == "1" ]]; then
         echo "Downloading $mode_text: $url"
-        send_notification "start" "$mode_text" "$url"
     else
         echo "Retrying $mode_text download..."
     fi
 
     if perform_download "$url" "$is_audio"; then
         echo "Download completed successfully!"
-        send_notification "success" "$mode_text"
         return 0
     else
         return 1
