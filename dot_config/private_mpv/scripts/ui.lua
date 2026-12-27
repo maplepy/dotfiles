@@ -5,7 +5,7 @@ local utils = require("mp.utils")
 local o = {
     skip_small = 5, skip_jl = 10, skip_medium = 30, skip_large = 60, skip_total_seconds = 5,
     volume_step = 5, speed_step = 0.25, speeds = "0.5,0.75,1,1.25,1.5,1.75,2",
-    ui_seconds = 2.5, slide_seconds = 0.25, pause_icon_seconds = 1.5, accent_color = "FFFFFF",
+    ui_seconds = 2.5, slide_seconds = 0.25, watched_remaining_seconds = 180, watched_brightness = 0.4, skip_segments = "Sponsor", pause_icon_seconds = 1.5, accent_color = "FFFFFF",
     thumbnail_width = 240, thumbnails_on_battery = false,
     boost_from_color = "FFC400", boost_to_color = "FF3B30", playlist_width = 500, playlist_row = 72, playlist_scroll = 1,
 }
@@ -259,8 +259,54 @@ local function thumbnail(time, x, bottom)
     end
 end
 
+-- How far each video was watched (0 to 1), for the line under its picture
+local history_file = mp.command_native({ "expand-path", "~~state/progress.json" })
+local position, length = nil, nil
+
+local function read_history()
+    local file = io.open(history_file)
+    if not file then return {} end
+    local data = utils.parse_json(file:read("*a"))
+    file:close()
+    return type(data) == "table" and data or {}
+end
+
+local history = read_history()
+
+-- By time left, so long videos are not cut short; the share stops short ones counting at once
+local function watched(pos, len)
+    return len - pos <= o.watched_remaining_seconds and pos / len >= 0.9
+end
+
+local function full_path(path) return utils.join_path(mp.get_property("working-directory", ""), path) end
+
+mp.observe_property("time-pos", "number", function(_, value) position = value or position end)
+mp.observe_property("duration", "number", function(_, value) length = value or length end)
+mp.register_event("start-file", function() position, length = nil, nil end)
+
+-- Runs on quit and on every switch to another video
+mp.add_hook("on_unload", 50, function()
+    local path = mp.get_property("path")
+    if not (path and position and length and length > 0 and utils.file_info(path)) then return end
+    local done = position / length
+    -- a finished video starts over next time
+    if watched(position, length) then
+        done = 1
+        mp.commandv("delete-watch-later-config")
+    elseif mp.get_property_bool("save-position-on-quit") then
+        mp.commandv("write-watch-later-config")
+    end
+    history = read_history() -- another mpv window may have written since
+    history[full_path(path)] = done
+    local file = io.open(history_file .. ".tmp", "w")
+    if not file then return end
+    file:write(utils.format_json(history))
+    file:close()
+    os.rename(history_file .. ".tmp", history_file)
+end)
+
 -- Playlist pictures: the embedded cover art, or else a frame from the video
-local art = { cache = {}, queue = {}, running = 0, count = 0, shown = {}, rows = {} }
+local art = { dim = {}, cache = {}, queue = {}, running = 0, count = 0, shown = {}, rows = {} }
 
 local function art_work()
     while art.running < JOBS and #art.queue > 0 do
@@ -293,11 +339,33 @@ local function art_work()
     end
 end
 
+local font_file
+local function bold_font()
+    font_file = font_file or mp.command_native({ name = "subprocess", playback_only = false, capture_stdout = true,
+        args = { "fc-match", "-f", "%{file}", "sans:bold" } }).stdout
+    return font_file
+end
+
+-- A darker, badged copy for watched videos; pictures are drawn above the ASS layer, so ffmpeg burns it in
+local function dimmed(file, w, h)
+    if art.dim[file] then return art.dim[file] end
+    local b = o.watched_brightness
+    local filter = string.format("colorchannelmixer=rr=%g:gg=%g:bb=%g,drawtext=fontfile='%s':text='Watched':" ..
+        "fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=h-text_h-h*0.08", b, b, b, bold_font(), math.floor(h * 0.22))
+    local result = mp.command_native({ name = "subprocess", playback_only = false, args = {
+        "ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", w .. "x" .. h, "-i", file,
+        "-vf", filter, "-pix_fmt", "bgra", "-f", "rawvideo", "-y", file .. ".dim",
+    } })
+    art.dim[file] = result.status == 0 and file .. ".dim" or file
+    return art.dim[file]
+end
+
 -- Puts the pictures for the visible rows on screen and removes the others
 local function show_art()
     for slot = 1, math.max(#art.rows, #art.shown) do
         local row, state = art.rows[slot], nil
         local file = row and art.cache[row.key]
+        if file and row.dim then file = dimmed(file, row.w, row.h) end
         if file then state = table.concat({ file, row.x, row.y }, "|") end
         if art.shown[slot] ~= state then
             if state then
@@ -590,14 +658,22 @@ local function draw_playlist()
         local name, channel = parse(item.filename)
         local over = mouse.x >= x0 and mouse.y >= y and mouse.y < y + row
         if i == selected or over then box(x0 + 8 * s, y, W - 8 * s, y + row, WHITE, "DD", 8 * s) end
-        if item.current then box(x0 + 12 * s, y + 10 * s, x0 + 15 * s, y + row - 10 * s, ACCENT) end
-        local ph = math.floor((row - 12 * s) / 2) * 2
+        local ph = math.floor((row - 16 * s) / 2) * 2
         local pw = math.floor(ph * 16 / 9 / 2) * 2
-        local px, py = math.floor(x0 + 22 * s), math.floor(y + (row - ph) / 2)
+        local px, py = math.floor(x0 + 22 * s), math.floor(y + (row - ph) / 2 - 2 * s)
         local path = utils.join_path(mp.get_property("working-directory", ""), item.filename)
         local key = table.concat({ path, pw, ph }, "|")
-        art.rows[#art.rows + 1] = { key = key, x = px, y = py, w = pw, h = ph }
+        local done = history[path]
+        if item.current and position and length and length > 0 then
+            done = watched(position, length) and 1 or position / length
+        end
+        art.rows[#art.rows + 1] = { key = key, x = px, y = py, w = pw, h = ph, dim = done == 1 }
         box(px, py, px + pw, py + ph, BLACK, "40")
+        if done then
+            local top = py + ph + 2 * s
+            box(px, top, px + pw, top + 3 * s, WHITE, "B4")
+            box(px, top, px + pw * math.min(done, 1), top + 3 * s, ACCENT)
+        end
         if art.cache[key] == nil then
             art.cache[key] = false -- queued or failed
             art.queue[#art.queue + 1] = { key = key, path = path, w = pw, h = ph }
@@ -606,7 +682,7 @@ local function draw_playlist()
         local room = W - left - 16 * s
         local date = published(item.filename:match("[^/]*$"))
         if date then channel = channel and (channel .. "  •  " .. date) or date end
-        text(left, y + (channel and row * 0.36 or row / 2), 4, fit(item.title or name, 16, room), 16, item.current)
+        text(left, y + (channel and row * 0.36 or row / 2), 4, fit(item.title or name, 16, room), 16, item.current, done == 1 and GREY)
         if channel then text(left, y + row * 0.68, 4, fit(channel, 14, room), 14, false, GREY) end
         zone(x0, y, W, y + row, function() play(i) end)
     end
@@ -913,6 +989,26 @@ mp.add_key_binding(nil, "captions", function() captions() show_bar() end)
 mp.add_key_binding(nil, "subtitles", function() open_menu("sub") end)
 mp.add_key_binding(nil, "audio", function() open_menu("audio") end)
 mp.add_key_binding(nil, "menu", function() mp.commandv("script-binding", "select/menu") end)
+
+-- yt-dlp marks SponsorBlock segments as chapters; each one is skipped once, so seeking back plays it
+local skipped = {}
+mp.register_event("start-file", function() skipped = {} end)
+mp.observe_property("chapter", "number", function(_, index)
+    local chapters = mp.get_property_native("chapter-list", {})
+    local chapter = index and chapters[index + 1]
+    local kinds = chapter and (chapter.title or ""):match("^%[SponsorBlock%]: (.*)")
+    if not kinds or skipped[index] or dragging then return end
+    for kind in o.skip_segments:gmatch("[^,]+") do
+        if kinds:find(kind, 1, true) then
+            skipped[index] = true
+            local next_chapter = chapters[index + 2]
+            mp.commandv("seek", next_chapter and next_chapter.time or mp.get_property_number("duration", 0), "absolute+exact")
+            say("Skipped " .. kind:lower())
+            render()
+            return
+        end
+    end
+end)
 
 mp.register_script_message("skip", function(size, direction)
     local step = o["skip_" .. size] * tonumber(direction)
