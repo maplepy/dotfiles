@@ -10,7 +10,7 @@ Use the same term for the same thing. Copy identifiers and error messages exactl
 
 # Long commands
 
-Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies.
+Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies. For jobs over 10 minutes, keep the script and results outside `/tmp`, save results as they go, and make a rerun skip finished work.
 
 # Cargo
 
