@@ -33,6 +33,7 @@ local zones, grabbed, dragging = {}, false, false
 local mouse = { x = 0, y = 0, hover = false }
 local full, peek, volume_open, volume_hover, flash = false, false, false, false, false
 local skip_label, toast, total, last_skip = nil, nil, 0, 0
+local info_open = false
 local menu, playlist_open, scroll, selected = nil, false, 0, 1
 local timers = {}
 local drag_to
@@ -523,6 +524,39 @@ local function draw_menu()
     end
 end
 
+local function draw_info()
+    local rows = {}
+    local function row(label, value) if value and value ~= "" then rows[#rows + 1] = { label, value } end end
+    local filename = mp.get_property("filename", "")
+    local y, m, d = filename:match(" (%d%d)(%d%d)(%d%d) %- ")
+    row("Published", y and string.format("%s/%s/20%s", d, m, y))
+    local vw, vh = mp.get_property_number("width"), mp.get_property_number("height")
+    local fps = mp.get_property_number("container-fps")
+    row("Video", vw and string.format("%d × %d%s, %s", vw, vh,
+        fps and string.format(", %.0f fps", fps) or "", mp.get_property("video-format", "?")))
+    local audio = mp.get_property("audio-codec-name")
+    local channels = mp.get_property_number("audio-params/channel-count")
+    row("Audio", audio and audio .. (channels and ", " .. channels .. " ch" or ""))
+    local bytes = mp.get_property_number("file-size")
+    row("Size", bytes and (bytes >= 1e9 and string.format("%.2f GB", bytes / 1e9) or string.format("%.0f MB", bytes / 1e6)))
+    local decoder = mp.get_property("hwdec-current", "no")
+    row("Decoding", decoder == "no" and "Processor" or "Graphics card (" .. decoder .. ")")
+    row("Dropped frames", string.format("%d / %d", mp.get_property_number("frame-drop-count", 0),
+        mp.get_property_number("estimated-frame-count", 0)))
+
+    local x0, y0, rh, gap = 20 * s, 72 * s, 24 * s, 14 * s
+    local labels, values = 0, 0
+    for _, r in ipairs(rows) do
+        labels, values = math.max(labels, width(r[1], 17)), math.max(values, width(r[2], 17))
+    end
+    box(x0, y0, x0 + labels + values + gap * 3, y0 + rh * #rows + 12 * s, "101010", "30", 8 * s)
+    for i, r in ipairs(rows) do
+        local mid = y0 + 6 * s + rh * (i - 0.5)
+        text(x0 + gap, mid, 4, r[1], 17, false, GREY)
+        text(x0 + gap * 2 + labels, mid, 4, r[2], 17)
+    end
+end
+
 local function playlist_geometry()
     local row = o.playlist_row * s
     local wide = math.min(o.playlist_width * s, W)
@@ -673,6 +707,7 @@ function render()
         box(cx - r, cy - r, cx + r, cy + r, BLACK, "70", r)
         icon(mp.get_property_bool("pause") and "pause" or "play", cx, cy, 32)
     end
+    if info_open then draw_info() end
     if menu then draw_menu() end
     art.rows = {}
     if playlist_open then draw_playlist() end
@@ -822,9 +857,9 @@ mp.observe_property("mouse-pos", "native", function(_, value)
 end)
 
 for _, name in ipairs({ "time-pos", "pause", "mute", "volume", "speed", "sid", "aid", "sub-visibility",
-    "playlist", "osd-dimensions" }) do
+    "playlist", "osd-dimensions", "frame-drop-count", "path" }) do
     mp.observe_property(name, "native", function()
-        if full or peek or skip_label or volume_open or menu or playlist_open or name == "osd-dimensions" then render() end
+        if full or peek or skip_label or volume_open or menu or playlist_open or info_open or name == "osd-dimensions" then render() end
     end)
 end
 
@@ -835,6 +870,10 @@ mp.add_key_binding(nil, "flash-speed", function()
     mp.add_timeout(0.05, function() say(string.format("Speed %gx", mp.get_property_number("speed", 1))) render() end)
 end)
 mp.add_key_binding(nil, "playlist", open_playlist)
+mp.add_key_binding(nil, "info", function()
+    info_open = not info_open
+    render()
+end)
 mp.add_key_binding(nil, "next", function() mp.commandv("playlist-next") end)
 mp.add_key_binding(nil, "prev", function() mp.commandv("playlist-prev") end)
 mp.add_key_binding(nil, "captions", function() captions() show_bar() end)
