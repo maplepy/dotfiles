@@ -1,3 +1,5 @@
+{{- /* ~/.local/bin is not on PATH for the chezmoi-update service */ -}}
+{{- $delta := or (lookPath "delta") (findExecutable "delta" (list (joinPath .chezmoi.homeDir ".local/bin"))) -}}
 [user]
 name = {{ .git_name }}
 email = {{ .git_email }}
@@ -48,9 +50,11 @@ showUntrackedFiles = all # show individual untracked files
 
 [pager]
 branch = false # no need to use pager for git branch
+{{ if $delta -}}
 diff = delta
 show = delta
 log = delta
+{{ end -}}
 
 [push]
 autoSetupRemote = true # easier to push new branches
@@ -85,13 +89,17 @@ context = white
 whitespace = yellow reverse
 
 [interactive]
+{{ if $delta -}}
 diffFilter = delta --color-only
+{{ end -}}
 singlekey = true
 
+{{ if $delta -}}
 # Third-party: delta
 [delta]
 navigate = true
 line-numbers = true
+{{ end -}}
 
 [merge]
 conflictStyle = zdiff3
