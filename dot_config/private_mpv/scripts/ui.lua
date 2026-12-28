@@ -5,7 +5,7 @@ local utils = require("mp.utils")
 local o = {
     skip_small = 5, skip_jl = 10, skip_medium = 30, skip_large = 60, skip_total_seconds = 5,
     volume_step = 5, speed_step = 0.25, speeds = "0.5,0.75,1,1.25,1.5,1.75,2",
-    ui_seconds = 2.5, slide_seconds = 0.25, watched_remaining_seconds = 180, watched_brightness = 0.4, skip_segments = "Sponsor", pause_icon_seconds = 1.5, accent_color = "FFFFFF",
+    ui_seconds = 2.5, slide_seconds = 0.25, watched_remaining_seconds = 180, watched_brightness = 0.4, watched_offer_seconds = 8, up_next_preview_seconds = 30, skip_segments = "Sponsor", pause_icon_seconds = 1.5, accent_color = "FFFFFF",
     thumbnail_width = 240, thumbnails_on_battery = false,
     boost_from_color = "FFC400", boost_to_color = "FF3B30", playlist_width = 500, playlist_row = 72, playlist_scroll = 1,
 }
@@ -34,6 +34,8 @@ local mouse = { x = 0, y = 0, hover = false }
 local full, peek, volume_open, volume_hover, flash = false, false, false, false, false
 local skip_label, toast, total, last_skip = nil, nil, 0, 0
 local info_open, help_rows = false, nil
+local offer -- shown on a watched video: { next = unwatched playlist index, held = paused by us }
+local soon -- playlist index announced shortly before the end
 local menu, playlist_open, scroll, selected = nil, false, 0, 1
 local timers = {}
 local drag_to
@@ -298,6 +300,8 @@ mp.add_hook("on_unload", 50, function()
         mp.commandv("write-watch-later-config")
     end
     history = read_history() -- another mpv window may have written since
+    -- watched stays watched, even when skipped or left early the next time
+    if history[full_path(path)] == 1 then done = 1 end
     history[full_path(path)] = done
     local file = io.open(history_file .. ".tmp", "w")
     if not file then return end
@@ -359,6 +363,68 @@ local function dimmed(file, w, h)
     } })
     art.dim[file] = result.status == 0 and file .. ".dim" or file
     return art.dim[file]
+end
+
+local autoplay_file = mp.command_native({ "expand-path", "~~state/autoplay" })
+local autoplay = not utils.file_info(autoplay_file .. ".off")
+
+local function next_unwatched()
+    local list = mp.get_property_native("playlist", {})
+    for i = mp.get_property_number("playlist-pos-1", 0) + 1, #list do
+        if history[full_path(list[i].filename)] ~= 1 then return i, list[i] end
+    end
+end
+
+local function toggle_autoplay()
+    autoplay = not autoplay
+    if autoplay then
+        os.remove(autoplay_file .. ".off")
+    else
+        local file = io.open(autoplay_file .. ".off", "w")
+        if file then file:close() end
+    end
+end
+
+-- YouTube's switch: the knob slides right and shows play when on, pause when off
+local function autoplay_switch(x, y, action)
+    local cx = x + (autoplay and 8 or -8) * s
+    box(x - 17 * s, y - 7 * s, x + 17 * s, y + 7 * s, WHITE, autoplay and "80" or "B4", 7 * s)
+    box(cx - 10 * s, y - 10 * s, cx + 10 * s, y + 10 * s, autoplay and WHITE or GREY, "00", 10 * s)
+    event(0, 0, 7, "\\1c&H000000&")
+    a:draw_start()
+    if autoplay then
+        a:move_to(cx - 3 * s, y - 5 * s)
+        a:line_to(cx + 5 * s, y)
+        a:line_to(cx - 3 * s, y + 5 * s)
+    else
+        a:rect_cw(cx - 4 * s, y - 4.5 * s, cx - 1.5 * s, y + 4.5 * s)
+        a:rect_cw(cx + 1.5 * s, y - 4.5 * s, cx + 4 * s, y + 4.5 * s)
+    end
+    a:draw_stop()
+    zone(x - 20 * s, y - 20 * s, x + 20 * s, y + 20 * s, action)
+end
+
+-- The small announcement while the video is still playing
+local function draw_soon()
+    local item = mp.get_property_native("playlist", {})[soon]
+    if not item then return end
+    local w, h = math.floor(64 * s) * 2, math.floor(36 * s) * 2
+    local x1, y1, pad = W - 12 * s, H - 76 * s, 8 * s
+    local x0, y0 = x1 - w - 250 * s, y1 - h - pad * 2
+    box(x0, y0, x1, y1, "181818", "18", 12 * s)
+    zone(x0, y0, x1, y1, function() mp.set_property_number("playlist-pos-1", soon) end)
+    local px, py = math.floor(x0 + pad), math.floor(y0 + pad)
+    local path = full_path(item.filename)
+    local key = table.concat({ path, w, h }, "|")
+    box(px, py, px + w, py + h, BLACK, "40")
+    art.rows[#art.rows + 1] = { key = key, x = px, y = py, w = w, h = h }
+    if art.cache[key] == nil then
+        art.cache[key] = false
+        art.queue[#art.queue + 1] = { key = key, path = path, w = w, h = h }
+    end
+    local left = px + w + 12 * s
+    text(left, y0 + 28 * s, 4, "Up next", 14, false, GREY)
+    text(left, y0 + 58 * s, 4, fit(item.title or (parse(item.filename)), 16, x1 - left - 12 * s), 16, true)
 end
 
 -- Puts the pictures for the visible rows on screen and removes the others
@@ -729,7 +795,7 @@ local function draw_playlist()
         local path = utils.join_path(mp.get_property("working-directory", ""), item.filename)
         local key = table.concat({ path, pw, ph }, "|")
         local done = history[path]
-        if item.current and position and length and length > 0 then
+        if item.current and done ~= 1 and position and length and length > 0 then
             done = watched(position, length) and 1 or position / length
         end
         art.rows[#art.rows + 1] = { key = key, x = px, y = py, w = pw, h = ph, dim = done == 1 }
@@ -817,14 +883,14 @@ function render()
             local chapter = mp.get_property_native("chapter-list", {})[mp.get_property_number("chapter", -1) + 1]
             if chapter and chapter.title then
                 local from = left + tw + 34 * s
-                text(from, row, 4, fit(chapter.title, 17, x1 - 200 * s - from), 17)
+                text(from, row, 4, fit(chapter.title, 17, x1 - 240 * s - from), 17)
             end
             if open then volume_slider(row, x0) end
             -- shown only when not 1x; click to reset
             local speed = mp.get_property_number("speed", 1)
             if math.abs(speed - 1) > 0.001 then
                 local label = string.format("%gx", math.floor(speed * 100 + 0.5) / 100)
-                local right = x1 - 122 * s
+                local right = x1 - 164 * s
                 local from = right - width(label, 16) - 20 * s
                 box(from, row - 14 * s, right, row + 14 * s, ACCENT, "00", 14 * s)
                 text((from + right) / 2, row, 5, label, 16, true, BLACK)
@@ -839,6 +905,10 @@ function render()
             button("fullscreen", x1 - 18 * s, row, function() mp.command("no-osd cycle fullscreen") end)
             button("settings", x1 - 58 * s, row, function() if menu then close_menu() else open_menu("main") end end)
             button("captions", x1 - 98 * s, row, captions)
+            autoplay_switch(x1 - 140 * s, row, function()
+                toggle_autoplay()
+                say("Autoplay is " .. (autoplay and "on" or "off"))
+            end)
             if mp.get_property_bool("sub-visibility") and mp.get_property_number("sid") then
                 box(x1 - 108 * s, row + 13 * s, x1 - 88 * s, row + 16 * s, ACCENT)
             end
@@ -855,7 +925,21 @@ function render()
     end
     offset = 0
     if volume_open then volume_meter() end
-    if toast then text(W / 2, H - 90 * s, 2, toast, 20, true) end
+    if offer and not (menu or playlist_open) then
+        local label = offer.next and "Watched  ·  Skip  ›" or "Watched"
+        local right, y = W - 12 * s, H - 92 * s
+        local left = right - width(label, 17) - 32 * s
+        box(left, y - 18 * s, right, y + 18 * s, "181818", "18", 18 * s)
+        text((left + right) / 2, y, 5, label, 17, true)
+        zone(left, y - 18 * s, right, y + 18 * s, function()
+            if offer.next then mp.set_property_number("playlist-pos-1", offer.next) end
+        end)
+    end
+    if toast then
+        local half, y = width(toast, 20) / 2 + 16 * s, H - 100 * s
+        box(W / 2 - half, y - 18 * s, W / 2 + half, y + 18 * s, BLACK, "70", 18 * s)
+        text(W / 2, y, 5, toast, 20, true)
+    end
     if flash then
         local cx, cy, r = W / 2, H / 2, 34 * s
         box(cx - r, cy - r, cx + r, cy + r, BLACK, "70", r)
@@ -865,6 +949,7 @@ function render()
     if menu then draw_menu() end
     art.rows = {}
     if playlist_open then draw_playlist() end
+    if soon and not (offer or menu or playlist_open or help_rows) then draw_soon() end
     if help_rows then draw_help() end
     overlay.res_x, overlay.res_y, overlay.data = W, H, a.text
     overlay:update()
@@ -1034,7 +1119,7 @@ end)
 for _, name in ipairs({ "time-pos", "pause", "mute", "volume", "speed", "sid", "aid", "sub-visibility",
     "playlist", "osd-dimensions", "frame-drop-count", "path" }) do
     mp.observe_property(name, "native", function()
-        if full or peek or skip_label or volume_open or menu or playlist_open or info_open or help_rows or name == "osd-dimensions" then render() end
+        if full or peek or skip_label or offer or volume_open or menu or playlist_open or info_open or help_rows or name == "osd-dimensions" then render() end
     end)
 end
 
@@ -1058,6 +1143,57 @@ mp.add_key_binding(nil, "audio", function() open_menu("audio") end)
 mp.add_key_binding(nil, "menu", function()
     menu_at = { x = mouse.x, y = mouse.y }
     open_menu("main")
+end)
+
+-- A watched video starts paused: play it, skip it or pick another one
+mp.register_event("start-file", function()
+    if timers.offer then timers.offer:kill() end
+    -- the pause was for the last video, not for this one
+    if offer and offer.held then mp.set_property_bool("pause", false) end
+    offer = nil
+end)
+mp.register_event("file-loaded", function()
+    history = read_history()
+    if history[full_path(mp.get_property("path", ""))] ~= 1 then return end
+    offer = { held = true, next = next_unwatched() }
+    mp.set_property_bool("pause", true)
+    render()
+end)
+-- the button leaves a while after play is pressed
+mp.observe_property("pause", "bool", function(_, paused)
+    if paused or not offer or not offer.held or mp.get_property_bool("pause") then return end
+    offer.held = false
+    after("offer", o.watched_offer_seconds, function() offer = nil end)
+end)
+
+local soon_checked
+mp.observe_property("time-remaining", "number", function(_, left)
+    local second = left and math.floor(left)
+    if second == soon_checked then return end
+    soon_checked = second
+    local index
+    if left and left <= o.up_next_preview_seconds then
+        index = next_unwatched()
+    end
+    if index ~= soon then
+        soon = index
+        render()
+    end
+end)
+mp.register_event("start-file", function() soon, soon_checked = nil, nil end)
+
+mp.observe_property("eof-reached", "bool", function(_, ended)
+    if not ended then return end
+    local index = next_unwatched()
+    -- not while you are picking from the playlist
+    if index and autoplay and not playlist_open then return mp.set_property_number("playlist-pos-1", index) end
+    soon = index -- the notice stays on the stopped video, to click
+    render()
+end)
+
+-- keep-open paused at the end; the video that follows should not start paused
+mp.add_hook("on_unload", 60, function()
+    if mp.get_property_bool("eof-reached") then mp.set_property_bool("pause", false) end
 end)
 
 -- yt-dlp marks SponsorBlock segments as chapters; each one is skipped once, so seeking back plays it
