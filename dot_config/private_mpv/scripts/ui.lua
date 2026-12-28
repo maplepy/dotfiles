@@ -874,6 +874,9 @@ function render()
         volume_hover = on_row and mouse.x > x0 + 73 * s and mouse.x < x0 + (volume_hover and 252 or 107) * s
         local open = buttons and (volume_hover or dragging == "volume")
         local time = clock(mp.get_property_number("time-pos")) .. " / " .. clock(mp.get_property_number("duration"))
+        -- on the clock, allowing for speed
+        local remaining = mp.get_property_number("playtime-remaining")
+        if remaining then time = time .. "  ·  ends " .. os.date("%H:%M", os.time() + math.floor(remaining)) end
         -- beside the buttons when they are shown, centred when only the bar is
         local tw = width(time, 17)
         local left = buttons and x0 + (open and 258 or 116) * s or W / 2 - tw / 2 - 12 * s
