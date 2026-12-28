@@ -37,6 +37,7 @@ local info_open, help_rows = false, nil
 local menu, playlist_open, scroll, selected = nil, false, 0, 1
 local timers = {}
 local drag_to
+local menu_at -- pointer position of a right-click menu, nil for the settings button
 local render, open_playlist, close_menu
 
 -- RRGGBB to ASS BGR
@@ -533,7 +534,7 @@ local function open_menu(name)
 end
 
 function close_menu()
-    menu = nil
+    menu, menu_at = nil, nil
     mp.remove_key_binding("menu-close")
     render()
 end
@@ -554,6 +555,13 @@ local function menu_rows()
         row("Speed", string.format("%gx", speed), function() open_menu("speed") end)
         row("Subtitles", current("sub", "sid", "Off"), function() open_menu("sub") end)
         row("Audio", current("audio", "aid", "Off"), function() open_menu("audio") end)
+        if menu_at then
+            local function run(command) return function() close_menu() mp.command(command) end end
+            row("Playlist", nil, run("script-binding ui/playlist"))
+            row("Video information", nil, run("script-binding ui/info"))
+            row("Keyboard shortcuts", nil, run("script-binding ui/help"))
+            row("More…", nil, run("script-binding select/menu"))
+        end
         return rows
     end
     row(({ speed = "‹  Speed", sub = "‹  Subtitles", audio = "‹  Audio" })[menu], nil, function() open_menu("main") end)
@@ -583,9 +591,15 @@ end
 
 local function draw_menu()
     local rows = menu_rows()
-    local rh, wide = math.min(36 * s, (H - 110 * s) / #rows), 280 * s
+    local rh, wide = math.min((menu_at and 28 or 36) * s, (H - 110 * s) / #rows), (menu_at and 250 or 280) * s
     local x1, y1 = W - 12 * s, H - 74 * s
     local x0, y0 = x1 - wide, y1 - rh * #rows - 16 * s
+    if menu_at then
+        local tall = y1 - y0
+        x0 = math.max(math.min(menu_at.x, W - wide - 8 * s), 8 * s)
+        y0 = math.max(math.min(menu_at.y, H - tall - 8 * s), 8 * s)
+        x1, y1 = x0 + wide, y0 + tall
+    end
     box(x0, y0, x1, y1, "181818", "18", 14 * s)
     zone(x0, y0, x1, y1, function() end)
     for i, r in ipairs(rows) do
@@ -1041,7 +1055,10 @@ mp.add_key_binding(nil, "prev", function() mp.commandv("playlist-prev") end)
 mp.add_key_binding(nil, "captions", function() captions() show_bar() end)
 mp.add_key_binding(nil, "subtitles", function() open_menu("sub") end)
 mp.add_key_binding(nil, "audio", function() open_menu("audio") end)
-mp.add_key_binding(nil, "menu", function() mp.commandv("script-binding", "select/menu") end)
+mp.add_key_binding(nil, "menu", function()
+    menu_at = { x = mouse.x, y = mouse.y }
+    open_menu("main")
+end)
 
 -- yt-dlp marks SponsorBlock segments as chapters; each one is skipped once, so seeking back plays it
 local skipped = {}
