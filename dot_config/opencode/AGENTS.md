@@ -6,6 +6,8 @@ Give the shortest complete answer. Use 1–3 lines for simple questions and a br
 
 Keep each paragraph short and focused on one topic. In procedures, give one action per step. Use fragments or arrows when they are clear.
 
+Describe a problem or review finding by what I would see; name the file or code term only after that.
+
 Use the same term for the same thing. Copy identifiers and error messages exactly. Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
 
 # Long commands
