@@ -33,7 +33,7 @@ local zones, grabbed, dragging = {}, false, false
 local mouse = { x = 0, y = 0, hover = false }
 local full, peek, volume_open, volume_hover, flash = false, false, false, false, false
 local skip_label, toast, total, last_skip = nil, nil, 0, 0
-local info_open = false
+local info_open, help_rows = false, nil
 local menu, playlist_open, scroll, selected = nil, false, 0, 1
 local timers = {}
 local drag_to
@@ -632,6 +632,57 @@ local function draw_info()
     end
 end
 
+-- The keys and their descriptions come from input.conf, so remapping needs no change here
+local function read_help()
+    local rows, by_text = {}, {}
+    local names = { RIGHT = "→", LEFT = "←", UP = "↑", DOWN = "↓", BS = "Backspace", SPACE = "Space", ESC = "Esc",
+        HOME = "Home", END = "End", MBTN_LEFT = "Click", MBTN_LEFT_DBL = "Double-click", MBTN_RIGHT = "Right-click",
+        WHEEL_UP = "Wheel ↑", WHEEL_DOWN = "Wheel ↓" }
+    for line in io.lines(mp.find_config_file("input.conf") or os.devnull) do
+        local key, label = line:match("^([^#%s]%S*)%s.-%s#%s*(.+)$")
+        if key then
+            local row = by_text[label]
+            if not row then
+                row = { label = label, keys = {} }
+                by_text[label], rows[#rows + 1] = row, row
+            end
+            row.keys[#row.keys + 1] = names[key] or (key:gsub("(%u+)$", function(k) return names[k] or k end))
+        end
+    end
+    return rows
+end
+
+local function draw_help()
+    local half = math.ceil(#help_rows / 2)
+    local rh, gap = math.min(23 * s, (H - 60 * s) / half), 14 * s
+    local lines, labels, keys = {}, 0, 0
+    for i, r in ipairs(help_rows) do
+        lines[i] = #r.keys > 4 and r.keys[1] .. " – " .. r.keys[#r.keys] or table.concat(r.keys, "  ")
+        labels, keys = math.max(labels, width(r.label, 16)), math.max(keys, width(lines[i], 16))
+    end
+    local column = labels + gap + keys
+    local wide, tall = column * 2 + gap * 4, rh * half + 20 * s
+    local x0, y0 = (W - wide) / 2, (H - tall) / 2
+    box(x0, y0, x0 + wide, y0 + tall, "101010", "18", 10 * s)
+    for i, r in ipairs(help_rows) do
+        local x = x0 + gap + (i > half and column + gap * 2 or 0)
+        local y = y0 + 10 * s + rh * ((i - 1) % half + 0.5)
+        text(x, y, 4, r.label, 16, false, GREY)
+        text(x + labels + gap, y, 4, lines[i], 16)
+    end
+end
+
+local function toggle_help()
+    if playlist_open then open_playlist() end
+    help_rows = not help_rows and read_help() or nil
+    if help_rows then
+        mp.add_forced_key_binding("ESC", "help-close", function() toggle_help() end)
+    else
+        mp.remove_key_binding("help-close")
+    end
+    render()
+end
+
 local function playlist_geometry()
     local row = o.playlist_row * s
     local wide = math.min(o.playlist_width * s, W)
@@ -800,6 +851,7 @@ function render()
     if menu then draw_menu() end
     art.rows = {}
     if playlist_open then draw_playlist() end
+    if help_rows then draw_help() end
     overlay.res_x, overlay.res_y, overlay.data = W, H, a.text
     overlay:update()
     show_art()
@@ -968,7 +1020,7 @@ end)
 for _, name in ipairs({ "time-pos", "pause", "mute", "volume", "speed", "sid", "aid", "sub-visibility",
     "playlist", "osd-dimensions", "frame-drop-count", "path" }) do
     mp.observe_property(name, "native", function()
-        if full or peek or skip_label or volume_open or menu or playlist_open or info_open or name == "osd-dimensions" then render() end
+        if full or peek or skip_label or volume_open or menu or playlist_open or info_open or help_rows or name == "osd-dimensions" then render() end
     end)
 end
 
@@ -979,6 +1031,7 @@ mp.add_key_binding(nil, "flash-speed", function()
     mp.add_timeout(0.05, function() say(string.format("Speed %gx", mp.get_property_number("speed", 1))) render() end)
 end)
 mp.add_key_binding(nil, "playlist", open_playlist)
+mp.add_key_binding(nil, "help", toggle_help)
 mp.add_key_binding(nil, "info", function()
     info_open = not info_open
     render()
