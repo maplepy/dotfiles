@@ -1,13 +1,11 @@
 # Best video quality: up to 2160p on ceos (3200x2000 screen), 1080p elsewhere
 -f "bestvideo[height<=?{{ if eq .chezmoi.hostname "ceos" }}2160{{ else }}1080{{ end }}][fps<=?60]+bestaudio/best"
 
-# Extract subtitles (English and French)
-# --write-auto-sub
-# --sub-lang "en,fr"
-# --convert-subs srt
-
-# Embed subtitles in the video
-# --embed-subs
+# English and French subtitles written by the uploader, never auto-generated ones
+--write-subs
+--sub-langs "en.*,fr.*"
+--convert-subs srt
+--embed-subs
 
 # Use SponsorBlock
 --sponsorblock-mark all
