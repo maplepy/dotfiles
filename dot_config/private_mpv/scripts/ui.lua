@@ -17,6 +17,7 @@ local ICONS = {
     pause = "m 15.38 19.00 b 14.96 19.00 14.61 18.85 14.32 18.56 b 14.02 18.27 13.88 17.91 13.88 17.50 l 13.88 6.50 b 13.88 6.09 14.02 5.73 14.32 5.44 b 14.61 5.15 14.96 5.00 15.38 5.00 l 16.75 5.00 b 17.16 5.00 17.52 5.15 17.81 5.44 b 18.10 5.73 18.25 6.09 18.25 6.50 l 18.25 17.50 b 18.25 17.91 18.10 18.27 17.81 18.56 b 17.52 18.85 17.16 19.00 16.75 19.00 l 15.38 19.00 m 7.25 19.00 b 6.84 19.00 6.48 18.85 6.19 18.56 b 5.90 18.27 5.75 17.91 5.75 17.50 l 5.75 6.50 b 5.75 6.09 5.90 5.73 6.19 5.44 b 6.48 5.15 6.84 5.00 7.25 5.00 l 8.62 5.00 b 9.04 5.00 9.39 5.15 9.68 5.44 b 9.98 5.73 10.12 6.09 10.12 6.50 l 10.12 17.50 b 10.12 17.91 9.98 18.27 9.68 18.56 b 9.39 18.85 9.04 19.00 8.62 19.00 l 7.25 19.00",
     volume = "m 3.00 10.00 l 3.00 14.00 b 3.00 14.55 3.45 15.00 4.00 15.00 l 7.00 15.00 l 10.29 18.29 b 10.92 18.92 12.00 18.47 12.00 17.58 l 12.00 6.41 b 12.00 5.52 10.92 5.07 10.29 5.70 l 7.00 9.00 l 4.00 9.00 b 3.45 9.00 3.00 9.45 3.00 10.00 m 16.50 12.00 b 16.50 10.29 15.53 8.73 14.00 7.97 l 14.00 16.02 b 15.48 15.29 16.50 13.77 16.50 12.00 m 14.00 4.45 l 14.00 4.65 b 14.00 5.03 14.25 5.36 14.60 5.50 b 17.18 6.53 19.00 9.06 19.00 12.00 b 19.00 14.94 17.18 17.47 14.60 18.50 b 14.24 18.64 14.00 18.97 14.00 19.35 l 14.00 19.55 b 14.00 20.18 14.63 20.62 15.21 20.40 b 18.60 19.11 21.00 15.84 21.00 12.00 b 21.00 8.16 18.60 4.89 15.21 3.60 b 14.63 3.37 14.00 3.82 14.00 4.45",
     muted = "m 3.63 3.63 b 3.44 3.82 3.34 4.07 3.34 4.33 b 3.34 4.60 3.44 4.85 3.63 5.04 l 7.29 8.70 l 7.00 9.00 l 4.00 9.00 b 3.45 9.00 3.00 9.45 3.00 10.00 l 3.00 14.00 b 3.00 14.55 3.45 15.00 4.00 15.00 l 7.00 15.00 l 10.29 18.29 b 10.92 18.92 12.00 18.47 12.00 17.58 l 12.00 13.41 l 16.18 17.59 b 15.69 17.96 15.16 18.27 14.58 18.50 b 14.22 18.65 14.00 19.03 14.00 19.42 b 14.00 20.14 14.73 20.60 15.39 20.33 b 16.19 20.00 16.94 19.56 17.61 19.02 l 18.95 20.36 b 19.34 20.75 19.97 20.75 20.36 20.36 b 20.75 19.97 20.75 19.34 20.36 18.95 l 5.05 3.63 b 4.66 3.24 4.03 3.24 3.63 3.63 m 19.00 12.00 b 19.00 12.82 18.85 13.61 18.59 14.34 l 20.12 15.87 b 20.68 14.70 21.00 13.39 21.00 12.00 b 21.00 8.17 18.60 4.89 15.22 3.60 b 14.63 3.37 14.00 3.83 14.00 4.46 l 14.00 4.65 b 14.00 5.03 14.25 5.36 14.61 5.50 b 17.18 6.54 19.00 9.06 19.00 12.00 m 10.29 5.71 l 10.12 5.88 l 12.00 7.76 l 12.00 6.41 b 12.00 5.52 10.92 5.08 10.29 5.71 m 16.50 12.00 b 16.50 10.29 15.53 8.73 14.00 7.97 l 14.00 9.76 l 16.48 12.24 b 16.49 12.16 16.50 12.08 16.50 12.00",
+    trash = "m 9 3 l 15 3 16 4.5 20 4.5 20 6.5 4 6.5 4 4.5 8 4.5 m 5.5 8 l 18.5 8 17.5 21 6.5 21",
     captions = "m 4.50 20.00 b 4.10 20.00 3.75 19.85 3.45 19.55 b 3.15 19.25 3.00 18.90 3.00 18.50 l 3.00 5.50 b 3.00 5.10 3.15 4.75 3.45 4.45 b 3.75 4.15 4.10 4.00 4.50 4.00 l 19.50 4.00 b 19.90 4.00 20.25 4.15 20.55 4.45 b 20.85 4.75 21.00 5.10 21.00 5.50 l 21.00 18.50 b 21.00 18.90 20.85 19.25 20.55 19.55 b 20.25 19.85 19.90 20.00 19.50 20.00 l 4.50 20.00 m 4.50 18.50 l 19.50 18.50 l 19.50 5.50 l 4.50 5.50 l 4.50 18.50 m 6.75 14.97 l 10.30 14.97 b 10.51 14.97 10.69 14.90 10.83 14.76 b 10.98 14.62 11.05 14.44 11.05 14.22 l 11.05 13.72 b 11.05 13.56 11.00 13.42 10.89 13.31 b 10.78 13.20 10.64 13.15 10.47 13.15 l 10.38 13.15 b 10.21 13.15 10.07 13.20 9.96 13.31 b 9.85 13.42 9.80 13.56 9.80 13.72 l 7.25 13.72 l 7.25 10.28 l 9.80 10.28 b 9.80 10.44 9.85 10.58 9.96 10.69 b 10.07 10.80 10.21 10.85 10.38 10.85 l 10.47 10.85 b 10.64 10.85 10.78 10.80 10.89 10.69 b 11.00 10.58 11.05 10.44 11.05 10.28 l 11.05 9.78 b 11.05 9.56 10.98 9.38 10.83 9.24 b 10.69 9.10 10.51 9.03 10.30 9.03 l 6.75 9.03 b 6.54 9.03 6.36 9.10 6.22 9.24 b 6.07 9.38 6.00 9.56 6.00 9.78 l 6.00 14.22 b 6.00 14.44 6.07 14.62 6.22 14.76 b 6.36 14.90 6.54 14.97 6.75 14.97 m 17.27 9.03 l 13.72 9.03 b 13.51 9.03 13.33 9.10 13.19 9.24 b 13.05 9.38 12.97 9.56 12.97 9.78 l 12.97 14.22 b 12.97 14.44 13.05 14.62 13.19 14.76 b 13.33 14.90 13.51 14.97 13.72 14.97 l 17.27 14.97 b 17.49 14.97 17.67 14.90 17.81 14.76 b 17.95 14.62 18.02 14.44 18.02 14.22 l 18.02 13.72 b 18.02 13.56 17.97 13.42 17.86 13.31 b 17.75 13.20 17.61 13.15 17.45 13.15 l 17.35 13.15 b 17.19 13.15 17.05 13.20 16.94 13.31 b 16.83 13.42 16.78 13.56 16.77 13.72 l 14.22 13.72 l 14.22 10.28 l 16.77 10.28 b 16.77 10.44 16.83 10.58 16.94 10.69 b 17.05 10.80 17.19 10.85 17.35 10.85 l 17.45 10.85 b 17.61 10.85 17.75 10.80 17.86 10.69 b 17.97 10.58 18.02 10.44 18.02 10.28 l 18.02 9.78 b 18.02 9.56 17.95 9.38 17.81 9.24 b 17.67 9.10 17.49 9.03 17.27 9.03 m 4.50 18.50 l 4.50 5.50 l 4.50 18.50",
     fullscreen = "m 4.50 19.50 l 7.08 19.50 b 7.29 19.50 7.47 19.57 7.61 19.72 b 7.75 19.86 7.83 20.04 7.83 20.25 b 7.83 20.47 7.75 20.65 7.61 20.79 b 7.47 20.93 7.29 21.00 7.08 21.00 l 3.75 21.00 b 3.54 21.00 3.36 20.93 3.22 20.78 b 3.07 20.64 3.00 20.46 3.00 20.25 l 3.00 16.93 b 3.00 16.71 3.07 16.53 3.22 16.39 b 3.36 16.25 3.54 16.18 3.75 16.18 b 3.97 16.18 4.15 16.25 4.29 16.39 b 4.43 16.53 4.50 16.71 4.50 16.93 l 4.50 19.50 m 19.50 19.50 l 19.50 16.93 b 19.50 16.71 19.57 16.53 19.72 16.39 b 19.86 16.25 20.04 16.18 20.25 16.18 b 20.47 16.18 20.65 16.25 20.79 16.39 b 20.93 16.53 21.00 16.71 21.00 16.93 l 21.00 20.25 b 21.00 20.46 20.93 20.64 20.78 20.78 b 20.64 20.93 20.46 21.00 20.25 21.00 l 16.93 21.00 b 16.71 21.00 16.53 20.93 16.39 20.78 b 16.25 20.64 16.18 20.46 16.18 20.25 b 16.18 20.03 16.25 19.85 16.39 19.71 b 16.53 19.57 16.71 19.50 16.93 19.50 l 19.50 19.50 m 4.50 4.50 l 4.50 7.08 b 4.50 7.29 4.43 7.47 4.28 7.61 b 4.14 7.75 3.96 7.83 3.75 7.83 b 3.53 7.83 3.35 7.75 3.21 7.61 b 3.07 7.47 3.00 7.29 3.00 7.08 l 3.00 3.75 b 3.00 3.54 3.07 3.36 3.22 3.22 b 3.36 3.07 3.54 3.00 3.75 3.00 l 7.08 3.00 b 7.29 3.00 7.47 3.07 7.61 3.22 b 7.75 3.36 7.83 3.54 7.83 3.75 b 7.83 3.97 7.75 4.15 7.61 4.29 b 7.47 4.43 7.29 4.50 7.08 4.50 l 4.50 4.50 m 19.50 4.50 l 16.93 4.50 b 16.71 4.50 16.53 4.43 16.39 4.28 b 16.25 4.14 16.18 3.96 16.18 3.75 b 16.18 3.53 16.25 3.35 16.39 3.21 b 16.53 3.07 16.71 3.00 16.93 3.00 l 20.25 3.00 b 20.46 3.00 20.64 3.07 20.78 3.22 b 20.93 3.36 21.00 3.54 21.00 3.75 l 21.00 7.08 b 21.00 7.29 20.93 7.47 20.78 7.61 b 20.64 7.75 20.46 7.83 20.25 7.83 b 20.03 7.83 19.85 7.75 19.71 7.61 b 19.57 7.47 19.50 7.29 19.50 7.08 l 19.50 4.50",
     settings = "m 10.53 22.00 b 10.29 22.00 10.08 21.93 9.90 21.77 b 9.72 21.62 9.61 21.43 9.57 21.20 l 9.20 18.85 b 8.88 18.73 8.55 18.57 8.20 18.38 b 7.85 18.18 7.54 17.97 7.28 17.75 l 5.12 18.75 b 4.89 18.85 4.66 18.86 4.42 18.79 b 4.19 18.71 4.01 18.57 3.88 18.35 l 2.42 15.75 b 2.29 15.53 2.25 15.31 2.31 15.07 b 2.37 14.84 2.50 14.65 2.70 14.50 l 4.70 13.03 b 4.67 12.88 4.65 12.70 4.64 12.51 b 4.63 12.32 4.62 12.15 4.62 12.00 b 4.62 11.85 4.63 11.68 4.64 11.49 b 4.65 11.30 4.67 11.12 4.70 10.97 l 2.70 9.50 b 2.50 9.35 2.37 9.16 2.31 8.93 b 2.25 8.69 2.29 8.47 2.42 8.25 l 3.88 5.65 b 4.01 5.43 4.19 5.29 4.42 5.21 b 4.66 5.14 4.89 5.15 5.12 5.25 l 7.28 6.25 b 7.54 6.03 7.85 5.83 8.20 5.62 b 8.55 5.42 8.88 5.28 9.20 5.17 l 9.57 2.80 b 9.61 2.57 9.72 2.38 9.90 2.23 b 10.08 2.08 10.29 2.00 10.53 2.00 l 13.47 2.00 b 13.71 2.00 13.92 2.08 14.10 2.23 b 14.28 2.38 14.39 2.57 14.43 2.80 l 14.80 5.15 b 15.12 5.27 15.45 5.42 15.81 5.61 b 16.17 5.80 16.48 6.02 16.73 6.25 l 18.88 5.25 b 19.11 5.15 19.34 5.14 19.56 5.21 b 19.79 5.29 19.97 5.43 20.10 5.65 l 21.57 8.25 b 21.71 8.47 21.75 8.70 21.69 8.94 b 21.63 9.18 21.50 9.37 21.30 9.50 l 19.30 10.93 b 19.33 11.09 19.35 11.27 19.36 11.46 b 19.37 11.65 19.38 11.83 19.38 12.00 b 19.38 12.17 19.37 12.34 19.36 12.53 b 19.35 12.71 19.33 12.88 19.30 13.05 l 21.30 14.50 b 21.50 14.63 21.63 14.82 21.69 15.06 b 21.75 15.30 21.71 15.53 21.57 15.75 l 20.12 18.35 b 19.99 18.57 19.81 18.71 19.57 18.79 b 19.34 18.86 19.11 18.85 18.88 18.75 l 16.73 17.75 b 16.46 17.97 16.15 18.18 15.81 18.39 b 15.47 18.60 15.13 18.75 14.80 18.85 l 14.43 21.20 b 14.39 21.43 14.28 21.62 14.10 21.77 b 13.92 21.93 13.71 22.00 13.47 22.00 l 10.53 22.00 m 12.00 15.25 b 12.90 15.25 13.67 14.93 14.30 14.30 b 14.93 13.67 15.25 12.90 15.25 12.00 b 15.25 11.10 14.93 10.33 14.30 9.70 b 13.67 9.07 12.90 8.75 12.00 8.75 b 11.10 8.75 10.33 9.07 9.70 9.70 b 9.07 10.33 8.75 11.10 8.75 12.00 b 8.75 12.90 9.07 13.67 9.70 14.30 b 10.33 14.93 11.10 15.25 12.00 15.25",
@@ -35,6 +36,7 @@ local skip_label, toast, total, last_skip = nil, nil, 0, 0
 local info_open, help_rows = false, nil
 local offer -- shown on a watched video: { next = unwatched playlist index, held = paused by us }
 local soon -- playlist index announced shortly before the end
+local doomed -- path whose trash icon was clicked once
 local menu, playlist_open, scroll, selected = nil, false, 0, 1
 local timers = {}
 local drag_to
@@ -43,11 +45,16 @@ local render, open_playlist, close_menu
 
 -- RRGGBB to ASS BGR
 local function bgr(rgb) return rgb:sub(5, 6) .. rgb:sub(3, 4) .. rgb:sub(1, 2) end
-local ACCENT = bgr(o.accent_color)
+local ACCENT, DANGER = bgr(o.accent_color), bgr("E53935")
 
 local function after(name, seconds, fn)
     if timers[name] then timers[name]:kill() end
     timers[name] = mp.add_timeout(seconds, function() fn() render() end)
+end
+
+local function say(message)
+    toast = message
+    after("toast", o.pause_icon_seconds, function() toast = nil end)
 end
 
 local offset = 0 -- vertical shift while the controls slide away
@@ -275,6 +282,14 @@ end
 
 local history = read_history()
 
+local function write_history()
+    local file = io.open(history_file .. ".tmp", "w")
+    if not file then return end
+    file:write(utils.format_json(history))
+    file:close()
+    os.rename(history_file .. ".tmp", history_file)
+end
+
 -- By time left, so long videos are not cut short; the share stops short ones counting at once
 local function watched(pos, len)
     return len - pos <= o.watched_remaining_seconds and pos / len >= 0.9
@@ -302,11 +317,7 @@ mp.add_hook("on_unload", 50, function()
     -- watched stays watched, even when skipped or left early the next time
     if history[full_path(path)] == 1 then done = 1 end
     history[full_path(path)] = done
-    local file = io.open(history_file .. ".tmp", "w")
-    if not file then return end
-    file:write(utils.format_json(history))
-    file:close()
-    os.rename(history_file .. ".tmp", history_file)
+    write_history()
 end)
 
 -- Playlist pictures: the embedded cover art, or else a frame from the video
@@ -572,11 +583,6 @@ end
 
 local function track_name(track) return track.title or track.lang or ("Track " .. track.id) end
 
-local function say(message)
-    toast = message
-    after("toast", o.pause_icon_seconds, function() toast = nil end)
-end
-
 local function captions()
     if #tracks("sub") == 0 then
         say("No subtitles for this video")
@@ -775,6 +781,25 @@ local function play(index)
     mp.commandv("set", "playlist-pos-1", index)
 end
 
+-- To the trash rather than gone for good, so a wrong pick can be restored
+local function delete(index, path)
+    if doomed ~= path then
+        doomed = path
+        return after("doomed", 3, function() doomed = nil end)
+    end
+    doomed = nil
+    local result = mp.command_native({ name = "subprocess", playback_only = false, capture_stderr = true,
+        args = { "gio", "trash", "--", path } })
+    if result.status ~= 0 then return say("Could not delete the video") end
+    mp.commandv("playlist-remove", index - 1)
+    mp.commandv("delete-watch-later-config", path)
+    history = read_history()
+    history[path] = nil
+    write_history()
+    if offer then offer.next = next_unwatched() end
+    if soon then soon = next_unwatched() end
+end
+
 local function draw_playlist()
     for _, want in ipairs(art.queue) do art.cache[want.key] = nil end
     art.queue = {}
@@ -812,12 +837,18 @@ local function draw_playlist()
             art.queue[#art.queue + 1] = { key = key, path = path, w = pw, h = ph }
         end
         local left = px + pw + 12 * s
-        local room = W - left - 16 * s
+        local room = W - left - (done == 1 and not item.current and 56 or 16) * s
         local date = published(item.filename:match("[^/]*$"))
         if date then channel = channel and (channel .. "  •  " .. date) or date end
         text(left, y + (channel and row * 0.36 or row / 2), 4, fit(item.title or name, 16, room), 16, item.current, done == 1 and GREY)
         if channel then text(left, y + row * 0.68, 4, fit(channel, 14, room), 14, false, GREY) end
         zone(x0, y, W, y + row, function() play(i) end)
+        if done == 1 and not item.current then
+            local cx, cy = W - 30 * s, y + row / 2
+            if doomed == path then box(cx - 16 * s, cy - 16 * s, cx + 16 * s, cy + 16 * s, DANGER, "00", 16 * s) end
+            icon("trash", cx, cy, 20)
+            zone(cx - 18 * s, cy - 18 * s, cx + 18 * s, cy + 18 * s, function() delete(i, path) end)
+        end
     end
 end
 
