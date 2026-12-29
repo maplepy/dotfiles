@@ -12,6 +12,10 @@ Use the same term for the same thing. Copy identifiers and error messages exactl
 
 Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
 
+# Orchestration
+
+Give another agent (Herdr, Orca, subagent) all its instructions in the first prompt. Send more only once it is idle, unless you mean to interrupt it. For a background agent, say what to test, or tell it to take its own recommended option instead of stopping to ask.
+
 # Long commands
 
 Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies. For jobs over 10 minutes, keep the script and results outside `/tmp`, save results as they go, and make a rerun skip finished work.
