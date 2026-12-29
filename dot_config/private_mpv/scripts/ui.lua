@@ -1141,10 +1141,16 @@ mp.add_key_binding(nil, "info", function()
 end)
 mp.add_key_binding(nil, "next", function() mp.commandv("playlist-next") end)
 mp.add_key_binding(nil, "prev", function() mp.commandv("playlist-prev") end)
-mp.add_key_binding(nil, "captions", function() captions() show_bar() end)
-mp.add_key_binding(nil, "subtitles", function() open_menu("sub") end)
-mp.add_key_binding(nil, "audio", function() open_menu("audio") end)
+-- the same key closes it again
+local function toggle_menu(name)
+    if menu == name then return close_menu() end
+    menu_at = nil
+    open_menu(name)
+end
+mp.add_key_binding(nil, "subtitles", function() toggle_menu("sub") end)
+mp.add_key_binding(nil, "audio", function() toggle_menu("audio") end)
 mp.add_key_binding(nil, "menu", function()
+    if menu then return close_menu() end
     menu_at = { x = mouse.x, y = mouse.y }
     open_menu("main")
 end)
