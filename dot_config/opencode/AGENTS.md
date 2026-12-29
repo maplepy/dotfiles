@@ -14,7 +14,7 @@ Include required details, test results, and safety information. Explain why when
 
 # Orchestration
 
-Give another agent (Herdr, Orca, subagent) all its instructions in the first prompt. Send more only once it is idle, unless you mean to interrupt it. For a background agent, say what to test, or tell it to take its own recommended option instead of stopping to ask.
+Give another agent (Herdr, Orca, subagent) all its instructions in the first prompt. Send more only once it is idle, unless you mean to interrupt it.
 
 # Long commands
 
