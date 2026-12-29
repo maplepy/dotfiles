@@ -8,7 +8,9 @@ Keep each paragraph short and focused on one topic. In procedures, give one acti
 
 Describe a problem or review finding by what I would see; name the file or code term only after that.
 
-Use the same term for the same thing. Copy identifiers and error messages exactly. Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
+Use the same term for the same thing. Copy identifiers and error messages exactly. When you ask me to check something, give the steps and what a pass looks like.
+
+Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
 
 # Long commands
 
