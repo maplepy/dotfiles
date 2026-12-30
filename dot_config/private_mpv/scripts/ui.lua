@@ -837,13 +837,15 @@ local function draw_playlist()
             art.queue[#art.queue + 1] = { key = key, path = path, w = pw, h = ph }
         end
         local left = px + pw + 12 * s
-        local room = W - left - (done == 1 and not item.current and 56 or 16) * s
+        -- always on watched videos, on the others only under the pointer
+        local can_delete = not item.current and (done == 1 or mouse.hover and over)
+        local room = W - left - (can_delete and 56 or 16) * s
         local date = published(item.filename:match("[^/]*$"))
         if date then channel = channel and (channel .. "  •  " .. date) or date end
         text(left, y + (channel and row * 0.36 or row / 2), 4, fit(item.title or name, 16, room), 16, item.current, done == 1 and GREY)
         if channel then text(left, y + row * 0.68, 4, fit(channel, 14, room), 14, false, GREY) end
         zone(x0, y, W, y + row, function() play(i) end)
-        if done == 1 and not item.current then
+        if can_delete then
             local cx, cy = W - 30 * s, y + row / 2
             if doomed == path then box(cx - 16 * s, cy - 16 * s, cx + 16 * s, cy + 16 * s, DANGER, "00", 16 * s) end
             icon("trash", cx, cy, 20)
@@ -910,13 +912,17 @@ function render()
         -- on the clock, allowing for speed
         local remaining = mp.get_property_number("playtime-remaining")
         if remaining then time = time .. "  ·  ends " .. os.date("%H:%M", os.time() + math.floor(remaining)) end
+        local chapter = mp.get_property_native("chapter-list", {})[mp.get_property_number("chapter", -1) + 1]
+        -- without the buttons (skipping), the chapter goes in the same pill
+        if not buttons and chapter and chapter.title then
+            time = time .. "  ·  " .. fit(chapter.title, 17, x1 - x0 - width(time, 17) - 60 * s)
+        end
         -- beside the buttons when they are shown, centred when only the bar is
         local tw = width(time, 17)
         local left = buttons and x0 + (open and 222 or 80) * s or W / 2 - tw / 2 - 12 * s
         box(left, row - 17 * s, left + tw + 24 * s, row + 17 * s, BLACK, "80", 17 * s)
         text(left + 12 * s, row, 4, time, 17)
         if buttons then
-            local chapter = mp.get_property_native("chapter-list", {})[mp.get_property_number("chapter", -1) + 1]
             if chapter and chapter.title then
                 local from = left + tw + 34 * s
                 text(from, row, 4, fit(chapter.title, 17, x1 - 240 * s - from), 17)
