@@ -7,7 +7,9 @@
       "source": "npm:@dietrichgebert/ponytail@5.3.3",
       "skills": []
     },
-    "npm:@spences10/pi-redact@0.1.2"
+    "npm:@spences10/pi-redact@0.1.2",
+    "npm:pi-subagents",
+    "npm:pi-lens"
   ],
   "hideThinkingBlock": true
 }
