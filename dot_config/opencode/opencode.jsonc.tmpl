@@ -28,7 +28,11 @@
     { "action": "shell", "resource": "gh api --method=DELETE *", "effect": "ask" },
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
     { "action": "shell", "resource": "su *", "effect": "deny" },
-    { "action": "shell", "resource": "su", "effect": "deny" }
+    { "action": "shell", "resource": "su", "effect": "deny" },
+    // Stage files by name (AGENTS.md).
+    { "action": "shell", "resource": "git add -A *", "effect": "deny" },
+    { "action": "shell", "resource": "git add --all *", "effect": "deny" },
+    { "action": "shell", "resource": "git add . *", "effect": "deny" }
   ],
   "agents": {
     "plan": { "disabled": true },
