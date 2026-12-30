@@ -37,7 +37,7 @@ hl.monitor({
 	position = "auto",
 	scale = 1.67,
 	bitdepth = 10,
-	cm = "hdr",
+	cm = "srgb",
 	sdrbrightness = 1.2,
 	sdrsaturation = 0.98,
 	vrr = 1,
