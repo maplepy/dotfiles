@@ -32,6 +32,9 @@ hl.config({
 			vibrancy = 0.1696,
 		},
 	},
+	render = {
+		cm_auto_hdr = 0,
+	},
 	dwindle = {
 		preserve_split = true,
 	},
