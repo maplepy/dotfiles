@@ -12,6 +12,8 @@ Use the same term for the same thing. Copy identifiers and error messages exactl
 
 Include required details, test results, and safety information. Explain why when it helps the reader decide what to do.
 
+In a final report, say what the parts are before what changed; give commands only if I must run them.
+
 # Orchestration
 
 Give another agent (Herdr, Orca, subagent) all its instructions in the first prompt. Send more only once it is idle, unless you mean to interrupt it.
