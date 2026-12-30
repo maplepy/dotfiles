@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "github-copilot": {
+      "modelOverrides": {
+        "claude-haiku-5.5": {
+          "compat": {
+            "supportsStrictTools": false
+          }
+        },
+        "claude-opus-5.5": {
+          "compat": {
+            "supportsStrictTools": false
+          }
+        },
+        "claude-sonnet-5.5": {
+          "compat": {
+            "supportsStrictTools": false
+          }
+        },
+        "claude-sonnet-5.6": {
+          "compat": {
+            "supportsStrictTools": false
+          }
+        }
+      }
+    }
+  }
+}

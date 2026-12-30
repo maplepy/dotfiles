@@ -1,0 +1,13 @@
+{
+  "lastChangelogVersion": "1.3.0",
+  "defaultProvider": "github-copilot",
+  "defaultModel": "claude-sonnet-5.5",
+  "packages": [
+    {
+      "source": "npm:@dietrichgebert/ponytail@5.3.3",
+      "skills": []
+    },
+    "npm:@spences10/pi-redact@0.1.2"
+  ],
+  "hideThinkingBlock": true
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "keybindings": {},
+  "platforms": {
+    "darwin": {},
+    "linux": {
+      "app.settings": [
+        "Mod+Comma"
+      ],
+      "view.plugins": [
+        "Mod+Shift+X"
+      ],
+      "sidebar.right.toggle": [
+        "Mod+Alt+B"
+      ]
+    },
+    "win32": {}
+  },
+  "migrations": {
+    "legacySettings": "done"
+  }
+}
