@@ -23,3 +23,6 @@
 # Output template for organized music library
 # Artist/Album/Track structure with fallbacks
 -o "~/music/%(artist|uploader)s/%(album|Singles)s/%(track_number|)s%(track_number& - |)s%(title)s.%(ext)s"
+
+# Singles have no album: use the title, so players don't show "Unknown Album"
+--parse-metadata "%(album,title)s:%(meta_album)s"
