@@ -1,0 +1,11 @@
+#!/bin/bash
+# Feishin, with a local Navidrome over ~/music that lives only as long as Feishin does.
+data=${XDG_DATA_HOME:-$HOME/.local/share}/navidrome-local
+mkdir -p "$data"
+exec 9>"$data/lock"
+# already running: just hand over to Feishin, which focuses its window
+flock -n 9 || exec feishin "$@"
+ND_MUSICFOLDER=$HOME/music ND_DATAFOLDER=$data ND_ADDRESS=127.0.0.1 ND_PORT=4533 \
+    ND_ENABLEINSIGHTSCOLLECTOR=false navidrome >"$data/navidrome.log" 2>&1 9>&- &
+trap 'kill $! 2>/dev/null' EXIT
+feishin "$@" 9>&-
