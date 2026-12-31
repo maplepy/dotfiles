@@ -47,6 +47,7 @@ Token-based and framework-agnostic. Colours, fonts and exact metrics live in the
 
 ## Destructive actions
 
+- Every destructive action asks for confirmation, from every entry point: button, context menu, selection, shortcut, and a setting whose new value deletes data.
 - Two steps in place: the first press turns the control into a Danger button naming the stake (`Delete 466 MB?`), with Cancel beside it.
 - No confirm modal, no "cannot be undone" text, no Return key on irreversible actions.
 - Never delete what is in use.
