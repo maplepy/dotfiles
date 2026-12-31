@@ -9,7 +9,7 @@
 --audio-quality 0
 
 # Remove non-music sponsor segments
-# --sponsorblock-remove "music_offtopic"
+--sponsorblock-remove "music_offtopic"
 
 # Embed thumbnail as cover art
 --embed-thumbnail
