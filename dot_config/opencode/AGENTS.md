@@ -20,7 +20,9 @@ Give another agent (Herdr, Orca, subagent) all its instructions in the first pro
 
 # Long commands
 
-Send builds and test suites to a log file in /tmp/opencode, then grep the log; output piped through grep/head is lost if the run dies. For jobs over 10 minutes, keep the script and results outside `/tmp`, save results as they go, and make a rerun skip finished work.
+Put logs and scratch files in `/tmp/opencode/$OPENCODE_SESSION_ID/`; other sessions share `/tmp/opencode`.
+
+Send builds and test suites to a log file there, then grep the log; output piped through grep/head is lost if the run dies. For jobs over 10 minutes, keep the script and results outside `/tmp`, save results as they go, and make a rerun skip finished work.
 
 # Cargo
 
