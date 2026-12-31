@@ -18,6 +18,10 @@ In a final report, say what the parts are before what changed; give commands onl
 
 Give another agent (Herdr, Orca, subagent) all its instructions in the first prompt. Send more only once it is idle, unless you mean to interrupt it.
 
+# Finishing a session
+
+Before your final report, run the `code-review` skill on any code you changed, then the `retro` skill (if the skill tool refuses it, read `~/.agents/skills/retro/SKILL.md`). Put the retro suggestions in the report; apply only the ones I pick.
+
 # Long commands
 
 Put logs and scratch files in `/tmp/opencode/$OPENCODE_SESSION_ID/`; other sessions share `/tmp/opencode`.
