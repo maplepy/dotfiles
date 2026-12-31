@@ -132,14 +132,14 @@ hl.bind(
 	hl.dsp.exec_cmd(
 		"qs -c " .. Programs.qsConfig .. " ipc call brightness increment " .. Programs.brightnessStep .. " || ~/.config/scripts/osd/brightness.sh up"
 	),
-	{ repeating = true }
+	{ repeating = true, locked = true }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
 	hl.dsp.exec_cmd(
 		"qs -c " .. Programs.qsConfig .. " ipc call brightness decrement " .. Programs.brightnessStep .. " || ~/.config/scripts/osd/brightness.sh down"
 	),
-	{ repeating = true }
+	{ repeating = true, locked = true }
 )
 
 -- Session
