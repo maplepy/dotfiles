@@ -323,6 +323,13 @@ end)
 -- Playlist pictures: the embedded cover art, or else a frame from the video
 local art = { dim = {}, cache = {}, queue = {}, running = 0, count = 0, shown = {}, rows = {} }
 
+local font_file
+local function bold_font()
+    font_file = font_file or mp.command_native({ name = "subprocess", playback_only = false, capture_stdout = true,
+        args = { "fc-match", "-f", "%{file}", "sans:bold" } }).stdout
+    return font_file
+end
+
 local function art_work()
     while art.running < JOBS and #art.queue > 0 do
         local want = table.remove(art.queue)
@@ -330,10 +337,11 @@ local function art_work()
         local out = string.format("%s/art-%d.bgra", thumb_dir(), art.count)
         local fit_box = string.format("scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=black",
             want.w, want.h, want.w, want.h)
+        local badge = ""
         local function extract(before, map, next_try)
             local args = { "nice", "ffmpeg", "-v", "error", "-threads", "1" }
             for _, v in ipairs(before) do args[#args + 1] = v end
-            for _, v in ipairs({ "-i", want.path, "-map", map, "-frames:v", "1", "-vf", fit_box,
+            for _, v in ipairs({ "-i", want.path, "-map", map, "-frames:v", "1", "-vf", fit_box .. badge,
                 "-pix_fmt", "bgra", "-f", "rawvideo", "-y", out }) do args[#args + 1] = v end
             local job
             job = mp.command_native_async({ name = "subprocess", playback_only = false, args = args }, function(ok, result)
@@ -350,15 +358,22 @@ local function art_work()
             end)
             thumb.jobs[job] = job
         end
-        extract({}, "0:disp:attached_pic", function() extract({ "-noaccurate_seek", "-ss", "10" }, "0:V:0") end)
+        -- the length goes into the picture itself, bottom right
+        local probe = "probe-" .. art.count
+        thumb.jobs[probe] = mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true, args = {
+            "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", want.path,
+        } }, function(ok, result)
+            thumb.jobs[probe] = nil
+            local seconds = ok and result.status == 0 and tonumber((result.stdout:match("[%d.]+")))
+            if seconds and seconds >= 1 then
+                badge = string.format(",drawtext=fontfile='%s':text='%s':fontcolor=white@0.8:fontsize=%d:" ..
+                    "box=1:boxcolor=black@0.4:boxborderw=%d:x=w-text_w-%d:y=h-text_h-%d", bold_font(),
+                    clock(seconds):gsub(":", "\\:"), math.floor(want.h * 0.2), math.floor(want.h * 0.05),
+                    math.floor(want.h * 0.09), math.floor(want.h * 0.09))
+            end
+            extract({}, "0:disp:attached_pic", function() extract({ "-noaccurate_seek", "-ss", "10" }, "0:V:0") end)
+        end)
     end
-end
-
-local font_file
-local function bold_font()
-    font_file = font_file or mp.command_native({ name = "subprocess", playback_only = false, capture_stdout = true,
-        args = { "fc-match", "-f", "%{file}", "sans:bold" } }).stdout
-    return font_file
 end
 
 -- A darker, badged copy for watched videos; pictures are drawn above the ASS layer, so ffmpeg burns it in
@@ -366,7 +381,7 @@ local function dimmed(file, w, h)
     if art.dim[file] then return art.dim[file] end
     local b = o.watched_brightness
     local filter = string.format("colorchannelmixer=rr=%g:gg=%g:bb=%g,drawtext=fontfile='%s':text='Watched':" ..
-        "fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=h-text_h-h*0.08", b, b, b, bold_font(), math.floor(h * 0.22))
+        "fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=(h-text_h)/2", b, b, b, bold_font(), math.floor(h * 0.22))
     local result = mp.command_native({ name = "subprocess", playback_only = false, args = {
         "ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", w .. "x" .. h, "-i", file,
         "-vf", filter, "-pix_fmt", "bgra", "-f", "rawvideo", "-y", file .. ".dim",
